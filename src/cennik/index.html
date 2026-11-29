@@ -163,7 +163,7 @@
       </div>
     </section>
 
-    <section class="section band" id="cennik">
+    <section class="section" id="cennik">
       <h2>Cennik OSK Tailor Gdańsk</h2>
       <div class="table-wrap">
         <table class="price-table" id="price-table">
@@ -190,6 +190,137 @@
       </div>
       <p class="note">Płatność za kurs możesz rozłożyć na dwie raty 0%, bez udziału banku.</p>
       <p><a class="btn" href="../zapisy/">Zapisz się na kurs</a></p>
+    </section>
+
+    <section class="section band" id="kalkulator" aria-labelledby="kalkulator-h">
+      <h2 id="kalkulator-h">Policz, ile zapłacisz za prawo jazdy</h2>
+      <p class="section-intro">Wybierz auto i rodzaj kursu, odznacz to, co już masz, i od razu zobacz całkowity koszt: kurs w OSK Tailor razem z opłatami w PORD i u lekarza. Bez ukrytych opłat.</p>
+      <form class="calc" data-calc action="../zapisy/#dane" method="get">
+        <div class="calc-steps">
+        <fieldset class="calc-step">
+          <legend><span class="calc-num">Krok 1 z 4</span> Na jakim aucie chcesz się uczyć i zdawać?</legend>
+          <div class="calc-choices">
+            <label class="calc-choice">
+              <input type="radio" name="skrzynia" value="manual" checked>
+              <span class="calc-tag">Auto jak w PORD</span>
+              <span class="calc-title">Manual</span>
+              <span class="calc-sub">Kia Rio 4, identyczna jak na egzaminie w PORD Gdańsk</span>
+              <span class="calc-price"><span data-cena="manual_standard">4200&nbsp;zł</span> <small>kurs standardowy</small></span>
+            </label>
+            <label class="calc-choice">
+              <input type="radio" name="skrzynia" value="automat">
+              <span class="calc-tag">Bez sprzęgła</span>
+              <span class="calc-title">Automat</span>
+              <span class="calc-sub">Skoda Kamiq z automatyczną skrzynią biegów</span>
+              <span class="calc-price"><span data-cena="automat_standard">4600&nbsp;zł</span> <small>kurs standardowy</small></span>
+            </label>
+          </div>
+          <p class="calc-hint">Zdając na manualu, możesz potem jeździć autami z każdą skrzynią. Prawo jazdy zdane na automacie ma kod 78: tylko auta z automatyczną skrzynią. <a href="../prawo-jazdy-na-automat-gdansk/">Więcej o kursie na automat</a></p>
+        </fieldset>
+
+        <fieldset class="calc-step">
+          <legend><span class="calc-num">Krok 2 z 4</span> Jaki kurs wybierasz?</legend>
+          <div class="calc-choices">
+            <label class="calc-choice">
+              <input type="radio" name="kurs" value="standardowy" checked>
+              <span class="calc-title">Standardowy</span>
+              <span class="calc-sub">30 godzin jazd, teoria online, pierwsza pomoc i egzamin wewnętrzny</span>
+              <span class="calc-price" data-show="manual"><span data-cena="manual_standard">4200&nbsp;zł</span></span>
+              <span class="calc-price" data-show="automat" hidden><span data-cena="automat_standard">4600&nbsp;zł</span></span>
+            </label>
+            <label class="calc-choice">
+              <input type="radio" name="kurs" value="ekspresowy">
+              <span class="calc-title">Ekspresowy</span>
+              <span class="calc-sub">Kurs w szybszym tempie, dostępny na manualu</span>
+              <span class="calc-price"><span data-cena="manual_ekspres">5000&nbsp;zł</span></span>
+            </label>
+          </div>
+          <label class="calc-promo" data-promo-do="2026-11-30">
+            <input type="checkbox" name="promo" value="tak">
+            <span><span class="calc-promo-title">Promocja: ostatnie 10 miejsc <span class="calc-badge"><span data-cena="promocja_rabat">−400&nbsp;zł</span></span></span>
+            <span class="calc-promo-desc">Kurs standardowy na manualu taniej o 400&nbsp;zł, jeśli zdasz egzamin teoretyczny w PORD w ciągu miesiąca od podpisania umowy. Zapisy do 30&nbsp;listopada 2026. Promocje nie łączą się ze sobą.</span>
+            <span class="calc-promo-off">Promocja dotyczy tylko kursu standardowego na manualu.</span></span>
+          </label>
+          <p class="calc-hint">Kurs indywidualny (super ekspresowy): cena do uzgodnienia, zadzwoń: <a href="tel:+48725563155">725&nbsp;563&nbsp;155</a>.</p>
+        </fieldset>
+
+        <fieldset class="calc-step">
+          <legend><span class="calc-num">Krok 3 z 4</span> Opłaty, które zapłacisz poza kursem</legend>
+          <p class="calc-help">Masz już badanie lekarskie albo numer PKK? Odznacz to, co masz, a odejmiemy to z wyliczenia.</p>
+          <div class="calc-fees">
+              <label class="calc-fee">
+                <input type="checkbox" name="badanie_lekarskie" value="tak" data-oplata checked>
+                <span class="calc-fee-text"><span class="calc-fee-name">Badanie lekarskie</span><span class="calc-fee-desc">Orzeczenie lekarskie potrzebne do profilu PKK</span></span>
+                <span class="calc-fee-price" data-cena="badanie_lekarskie">ok. 200&nbsp;zł</span>
+              </label>
+              <label class="calc-fee">
+                <input type="checkbox" name="zdjecie" value="tak" data-oplata checked>
+                <span class="calc-fee-text"><span class="calc-fee-name">Zdjęcie do wniosku o PKK</span><span class="calc-fee-desc">Do wniosku o profil PKK</span></span>
+                <span class="calc-fee-price" data-cena="zdjecie">ok. 50&nbsp;zł</span>
+              </label>
+              <label class="calc-fee">
+                <input type="checkbox" name="egzamin_teoretyczny" value="tak" data-oplata checked>
+                <span class="calc-fee-text"><span class="calc-fee-name">Egzamin teoretyczny w PORD Gdańsk</span><span class="calc-fee-desc">Opłata dla PORD, pierwsze podejście</span></span>
+                <span class="calc-fee-price" data-cena="egzamin_teoretyczny">59&nbsp;zł</span>
+              </label>
+              <label class="calc-fee">
+                <input type="checkbox" name="egzamin_praktyczny" value="tak" data-oplata checked>
+                <span class="calc-fee-text"><span class="calc-fee-name">Egzamin praktyczny w PORD Gdańsk</span><span class="calc-fee-desc">Opłata dla PORD, pierwsze podejście</span></span>
+                <span class="calc-fee-price" data-cena="egzamin_praktyczny">239&nbsp;zł</span>
+              </label>
+              <label class="calc-fee">
+                <input type="checkbox" name="wydanie_prawa_jazdy" value="tak" data-oplata checked>
+                <span class="calc-fee-text"><span class="calc-fee-name">Wydanie prawa jazdy</span><span class="calc-fee-desc">Opłata w urzędzie po zdanym egzaminie</span></span>
+                <span class="calc-fee-price" data-cena="wydanie_prawa_jazdy">100&nbsp;zł</span>
+              </label>
+              <label class="calc-fee" data-show="automat" hidden>
+                <input type="checkbox" name="automat_egzamin_pierwszy" value="tak" data-oplata checked>
+                <span class="calc-fee-text"><span class="calc-fee-name">Auto automat na egzamin w PORD</span><span class="calc-fee-desc">Podstawienie auta OSK Tailor na pierwszy egzamin</span></span>
+                <span class="calc-fee-price" data-cena="automat_egzamin_pierwszy">250&nbsp;zł</span>
+              </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="calc-step">
+          <legend><span class="calc-num">Krok 4 z 4 <span class="calc-optional">(opcjonalnie)</span></span> Dodatkowe jazdy doszkalające</legend>
+          <p class="calc-help">W kursie masz 30 godzin jazd. Chcesz od razu zaplanować więcej? Przy 4 godzinach liczymy cenę pakietu.</p>
+          <div class="calc-hours">
+            <div class="calc-stepper">
+              <button type="button" data-step="-1" aria-label="Mniej godzin">−</button>
+              <label class="visually-hidden" for="k-jazdy">Liczba godzin jazd dodatkowych</label>
+              <input id="k-jazdy" name="jazdy" type="number" min="0" max="12" step="1" value="0" inputmode="numeric">
+              <span aria-hidden="true">h</span>
+              <button type="button" data-step="1" aria-label="Więcej godzin">+</button>
+            </div>
+            <p class="calc-rates" data-show="manual">1&nbsp;h: <span data-cena="manual_1h_kursant">150&nbsp;zł</span> · pakiet 4&nbsp;h: <span data-cena="manual_4h_kursant">550&nbsp;zł</span></p>
+            <p class="calc-rates" data-show="automat" hidden>1&nbsp;h: <span data-cena="automat_1h">180&nbsp;zł</span> · pakiet 4&nbsp;h: <span data-cena="automat_4h">700&nbsp;zł</span></p>
+          </div>
+        </fieldset>
+
+        </div>
+
+        <div class="calc-summary">
+          <p class="calc-eyebrow">Twoja konfiguracja</p>
+          <h3 class="calc-config" data-out="nazwa">Kurs standardowy kat. B, manual (Kia Rio 4)</h3>
+          <dl class="calc-lines" data-out="linie">
+            <div><dt>Kurs w OSK Tailor</dt><dd>4200&nbsp;zł</dd></div>
+            <div class="calc-sub-line"><dt>Badanie lekarskie</dt><dd>ok. 200&nbsp;zł</dd></div>
+            <div class="calc-sub-line"><dt>Zdjęcie</dt><dd>ok. 50&nbsp;zł</dd></div>
+            <div class="calc-sub-line"><dt>Egzamin teoretyczny w PORD</dt><dd>59&nbsp;zł</dd></div>
+            <div class="calc-sub-line"><dt>Egzamin praktyczny w PORD</dt><dd>239&nbsp;zł</dd></div>
+            <div class="calc-sub-line"><dt>Wydanie prawa jazdy</dt><dd>100&nbsp;zł</dd></div>
+          </dl>
+          <p class="calc-total"><span>Razem za prawo jazdy</span> <output data-out="suma">ok. 4848&nbsp;zł</output></p>
+          <p class="calc-small calc-nojs">Suma dla kursu standardowego na manualu z wszystkimi opłatami.</p>
+          <p class="calc-small">Zakłada zdanie obu egzaminów w PORD za pierwszym podejściem. Za kurs możesz zapłacić w dwóch ratach 0%, bez udziału banku.</p>
+          <ul class="calc-perks">
+            <li>Start jazd z Zieleniaka, 5 min od Dworca Głównego</li>
+            <li>Teoria online 24/7 przez 120 dni</li>
+            <li>Możliwość zmiany instruktora</li>
+          </ul>
+          <button class="btn calc-cta" type="submit">Zapisz się w tej konfiguracji <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
     </section>
 
     <section class="section">
@@ -303,5 +434,6 @@
   </footer>
 
   <script src="../js/main.js" defer></script>
+  <script src="../js/kalkulator.js" defer></script>
 </body>
 </html>

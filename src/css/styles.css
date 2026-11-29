@@ -610,3 +610,108 @@ article .figure-portrait img { width:100%; max-width:18rem; height:auto; }
 article .figure-pair { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
 article .figure-pair img { width:100%; height:auto; }
 article .figure-pair figcaption { grid-column:1 / -1; margin-top:0; }
+
+/* Course calculator (homepage #cennik, Cennik, Zapisy): step cards on the left, an asphalt "receipt"
+   with yellow road dashes on the right that stays in view on wide screens. src/js/kalkulator.js. */
+.calc { display:grid; grid-template-columns:minmax(0, 1fr) minmax(18rem, 24rem); grid-template-areas:"steps summary"; gap:1.5rem clamp(1.5rem, 3vw, 2.5rem); align-items:start; }
+.calc-steps { grid-area:steps; display:grid; gap:1.25rem; min-width:0; }
+.calc-step { margin:0; min-width:0; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:clamp(1.25rem, 3vw, 1.75rem); }
+.calc-step legend { float:left; width:100%; padding:0; margin:0 0 1rem; font-weight:700; font-size:clamp(1.1rem, 1rem + .4vw, 1.3rem); line-height:1.3; }
+.calc-step legend + * { clear:both; }
+.calc-num { display:flex; align-items:center; gap:.6rem; margin-bottom:.35rem; color:var(--link); font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; }
+.calc-num::before { content:""; width:1.6rem; height:.3rem; border-radius:2px; background:var(--yellow); box-shadow:0 0 0 1px rgba(26,31,38,.25); }
+.calc-optional { color:var(--muted); letter-spacing:.04em; }
+.calc-help { color:var(--muted); margin:0 0 1rem; font-size:.95rem; }
+.calc-hint { margin:1rem 0 0; padding:.75rem 1rem; background:var(--band); border-left:4px solid var(--accent); border-radius:0 6px 6px 0; font-size:.92rem; color:var(--muted); }
+.calc-choices { display:grid; grid-template-columns:repeat(auto-fit, minmax(14rem, 1fr)); gap:1rem; }
+.calc-choice { position:relative; display:flex; flex-direction:column; gap:.2rem; padding:1.1rem 3rem 1.1rem 1.1rem; border:2px solid var(--line); border-radius:var(--radius); background:var(--bg); cursor:pointer; transition:border-color .15s, background-color .15s; }
+.calc-choice:hover { border-color:var(--bar); }
+.calc-choice input { position:absolute; top:1.1rem; right:1.1rem; width:1.35rem; height:1.35rem; margin:0; accent-color:var(--accent); }
+.calc-choice:has(input:checked) { border-color:var(--accent); background:color-mix(in srgb, var(--accent) 7%, var(--bg)); }
+.calc-choice:has(input:focus-visible) { outline:3px solid var(--yellow); outline-offset:2px; }
+.calc-choice:has(input:disabled) { opacity:.5; cursor:not-allowed; }
+.calc-tag { align-self:flex-start; margin-bottom:.35rem; padding:.15rem .55rem; border-radius:999px; background:var(--asphalt); color:var(--yellow); font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.calc-title { font-family:var(--head); font-size:1.35rem; line-height:1.2; }
+.calc-sub { color:var(--muted); font-size:.92rem; line-height:1.45; }
+.calc-price { margin-top:.6rem; font-family:var(--head); font-size:1.4rem; font-variant-numeric:tabular-nums; }
+.calc-price small { font-family:Roboto, system-ui, sans-serif; font-size:.82rem; color:var(--muted); }
+.calc-promo { display:flex; gap:.8rem; align-items:flex-start; margin-top:1rem; padding:1rem 1.1rem; border:2px dashed var(--save); border-radius:var(--radius); background:color-mix(in srgb, var(--save) 8%, var(--bg)); cursor:pointer; }
+.calc-promo input { flex:none; width:1.3rem; height:1.3rem; margin:.15rem 0 0; accent-color:var(--save); }
+.calc-promo:has(input:focus-visible) { outline:3px solid var(--yellow); outline-offset:2px; }
+.calc-promo-title { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .6rem; font-weight:700; }
+.calc-badge { padding:.05rem .5rem; border-radius:4px; background:var(--save); color:var(--bg); font-size:.85rem; }
+.calc-promo-desc, .calc-promo-off { display:block; margin-top:.25rem; color:var(--muted); font-size:.9rem; }
+.calc-promo-off, .calc-promo.is-off .calc-promo-desc { display:none; }
+.calc-promo.is-off .calc-promo-off { display:block; }
+.calc-promo.is-off { opacity:.6; cursor:not-allowed; border-color:var(--line); background:transparent; }
+.calc-fees { display:grid; gap:.6rem; }
+.calc-fee { display:flex; align-items:center; gap:.9rem; padding:.85rem 1rem; border:1px solid var(--line); border-radius:var(--radius); background:var(--bg); cursor:pointer; }
+.calc-fee[hidden] { display:none; }
+.calc-fee input { flex:none; width:1.3rem; height:1.3rem; margin:0; accent-color:var(--accent); }
+.calc-fee:has(input:focus-visible) { outline:3px solid var(--yellow); outline-offset:2px; }
+.calc-fee-text { flex:1; display:flex; flex-direction:column; min-width:0; }
+.calc-fee-name { font-weight:700; line-height:1.35; }
+.calc-fee-desc { color:var(--muted); font-size:.88rem; line-height:1.4; }
+.calc-fee-price { font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.calc-fee:has(input:not(:checked)) .calc-fee-text, .calc-fee:has(input:not(:checked)) .calc-fee-price { opacity:.55; }
+.calc-fee:has(input:not(:checked)) .calc-fee-price { text-decoration:line-through; }
+.calc-hours { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.5rem; }
+.calc-stepper { display:inline-flex; align-items:center; gap:.4rem; font-weight:700; }
+.calc-stepper input { width:4.5rem; min-height:2.9rem; text-align:center; font:inherit; font-size:1.2rem; font-weight:700; color:var(--text); background:var(--bg); border:1px solid #8b939e; border-radius:6px; }
+.calc-stepper button { display:none; }
+.js .calc-stepper button { display:grid; place-items:center; width:2.9rem; height:2.9rem; border:2px solid var(--line); border-radius:6px; background:var(--bg); color:var(--text); font:700 1.4rem/1 Roboto, system-ui, sans-serif; cursor:pointer; }
+.calc-stepper button:hover { border-color:var(--accent); color:var(--link); }
+.calc-stepper button:focus-visible { outline:3px solid var(--yellow); outline-offset:2px; }
+.calc-rates { margin:0; color:var(--muted); font-size:.95rem; }
+.calc-rates[hidden], .calc-price[hidden] { display:none; }
+.calc-dane .calc-fields { display:grid; grid-template-columns:repeat(auto-fit, minmax(14rem, 1fr)); gap:0 1rem; }
+
+.calc-summary { grid-area:summary; position:relative; overflow:hidden; background:var(--asphalt); border:1px solid rgba(255,255,255,.08); color:var(--on-dark); border-radius:calc(var(--radius) * 1.5); padding:calc(clamp(1.25rem, 3vw, 1.75rem) + 6px) clamp(1.25rem, 3vw, 1.75rem) clamp(1.25rem, 3vw, 1.75rem); box-shadow:0 18px 40px -20px rgba(0,0,0,.55); }
+/* Desktop: the summary follows the scroll. On short screens it scrolls inside itself, so the button stays reachable. */
+@media (min-width: 901px) {
+  .calc-summary { position:sticky; top:6.5rem; max-height:calc(100vh - 7.5rem); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; }
+  .calc-summary .calc-cta { position:sticky; bottom:0; box-shadow:0 0 0 .75rem var(--asphalt), 0 -1.5rem 1.25rem var(--asphalt); }
+}
+.calc-summary::before { content:""; position:absolute; left:0; right:0; top:0; height:6px; background:var(--dashes); }
+.calc-eyebrow { margin:0 0 .3rem; color:var(--yellow); font-size:.78rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+.calc-config { margin:0 0 1rem; font-family:var(--head); font-weight:400; font-size:1.25rem; line-height:1.25; color:var(--on-dark); }
+.calc-lines { margin:0 0 1rem; font-size:.95rem; }
+.calc-lines div { display:flex; gap:.75rem; justify-content:space-between; align-items:baseline; padding:.35rem 0; border-top:1px solid rgba(255,255,255,.1); }
+.calc-lines div:first-child { border-top:0; }
+.calc-lines dd { margin:0; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.calc-lines .calc-group { margin-top:.35rem; }
+.calc-lines .calc-sub-line { padding:.15rem 0 .15rem .85rem; border-top:0; border-left:2px solid var(--asphalt-2); color:var(--on-dark-muted); font-size:.85rem; }
+.calc-lines .calc-sub-line dd { font-weight:400; }
+.calc-lines .calc-minus dd { color:#9ee6a3; }
+.calc-total { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.25rem 1rem; margin:0 0 .75rem; padding-top:1rem; border-top:2px solid var(--on-dark); }
+.calc-total span { font-weight:700; }
+.calc-total output { font-family:var(--head); font-size:clamp(1.9rem, 1.4rem + 1.5vw, 2.4rem); line-height:1.1; color:var(--yellow); font-variant-numeric:tabular-nums; }
+.calc-small { margin:0 0 .6rem; color:var(--on-dark-muted); font-size:.85rem; line-height:1.5; }
+.calc-live .calc-nojs { display:none; }
+.calc-perks { list-style:none; margin:1rem 0 1.25rem; padding:.9rem 1rem; display:grid; gap:.4rem; background:rgba(255,255,255,.06); border-radius:var(--radius); font-size:.9rem; }
+.calc-perks li { position:relative; padding-left:1.5rem; }
+.calc-perks li::before { content:""; position:absolute; left:0; top:.55em; width:.9rem; height:.3rem; border-radius:2px; background:var(--yellow); }
+.calc-cta { display:flex; justify-content:center; align-items:center; gap:.5rem; width:100%; min-height:3.1rem; font-size:1.05rem; text-align:center; }
+.calc-cta span { transition:transform .2s ease; }
+.calc-cta:hover span, .calc-cta:focus-visible span { transform:translateX(4px); }
+.calc-cta:focus-visible { outline:3px solid var(--yellow); outline-offset:3px; }
+/* Zapisy: on phones the summary sits between the steps and the contact details */
+
+.calc-heading { font-family:var(--head); font-weight:400; font-size:clamp(1.45rem, 1.1rem + 1.2vw, 1.9rem); line-height:1.2; margin:clamp(3rem, 6vw, 4.5rem) 0 1.25rem; }
+.calc-after { margin:1.5rem 0 0; }
+.calc-section { padding-top:clamp(2rem, 5vw, 3.5rem); }
+.signup-more { display:grid; grid-template-columns:repeat(auto-fit, minmax(18rem, 1fr)); gap:1.5rem 4rem; }
+.signup-more p { margin:0; max-width:40rem; }
+@media (max-width: 900px) {
+  .calc { grid-template-columns:minmax(0, 1fr); grid-template-areas:none; }
+  .calc-steps, .calc-summary { grid-area:auto; }
+  .calc:has(.calc-dane) .calc-steps { display:contents; }
+  .calc:has(.calc-dane) .calc-summary { order:1; }
+  .calc:has(.calc-dane) .calc-dane { order:2; }
+}
+/* Short desktop screens: a more compact summary, so all of it fits while it follows the scroll */
+@media (min-width: 901px) and (max-height: 860px) {
+  .calc-perks { display:none; }
+  .calc-config { font-size:1.1rem; margin-bottom:.6rem; }
+  .calc-lines .calc-sub-line { padding-top:.05rem; padding-bottom:.05rem; }
+}

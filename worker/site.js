@@ -28,6 +28,7 @@ export const FORMS = {
       ['skrzynia', 'Skrzynia biegów', 60],
       ['godzina_kontaktu', 'Preferowana godzina kontaktu', 100],
       ['pkk', 'Numer PKK', 40],
+      ['konfiguracja', 'Konfiguracja z kalkulatora', 1000],
       ['zgoda', 'Zgoda na przetwarzanie danych', 10],
     ],
   },
