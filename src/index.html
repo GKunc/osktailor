@@ -214,7 +214,7 @@
         <h1>Chcesz szybko zdobyć prawo jazdy kat. B w Gdańsku?</h1>
         <p class="lead">OSK Tailor to rodzinna szkoła jazdy w samym sercu Gdańska. Uczymy nowocześnie, bez nerwów i presji. Niezależnie od tego, czy wybierasz manual (Kia Rio 4), czy automat (Skoda Kamiq), dopasujemy tempo i grafik jazd dokładnie do Ciebie.</p>
         <div class="hero-actions">
-          <a class="btn" href="zapisy/">Zapisz się na kurs</a>
+          <a class="btn" href="#kalkulator">Zapisz się na kurs</a>
           <a class="btn btn-ghost" href="tel:+48725563155">Zadzwoń:&nbsp;725&nbsp;563&nbsp;155</a>
         </div>
         <ul class="hero-facts">
@@ -299,11 +299,16 @@
           </ul>
         </div>
       </div>
-      <h3 class="calc-heading" id="kalkulator">Skonfiguruj kurs i sprawdź, ile zapłacisz w sumie</h3>
-      <form class="calc" data-calc action="zapisy/#dane" method="get">
+      <h3 class="calc-heading" id="kalkulator">Skonfiguruj kurs, sprawdź koszt i zapisz się</h3>
+      <form id="lead-form" class="calc js-form" data-calc action="https://osktailor-pl-form.rozbieganekobiety.workers.dev" method="post"
+          data-msg-sending="Wysyłamy zgłoszenie…"
+          data-msg-success="Dziękujemy! Zgłoszenie z Twoją konfiguracją kursu dotarło do biura OSK Tailor. Oddzwonimy w podanych godzinach."
+          data-msg-error="Nie udało się wysłać zgłoszenia. Spróbuj ponownie albo zadzwoń: 725 563 155.">
+        <input type="hidden" name="form" value="zapisy">
+        <input type="hidden" name="konfiguracja" value="">
         <div class="calc-steps">
         <fieldset class="calc-step">
-          <legend><span class="calc-num">Krok 1 z 4</span> Na jakim aucie chcesz się uczyć i zdawać?</legend>
+          <legend><span class="calc-num">Krok 1 z 5</span> Na jakim aucie chcesz się uczyć i zdawać?</legend>
           <div class="calc-choices">
             <label class="calc-choice">
               <input type="radio" name="skrzynia" value="manual" checked>
@@ -324,7 +329,7 @@
         </fieldset>
 
         <fieldset class="calc-step">
-          <legend><span class="calc-num">Krok 2 z 4</span> Jaki kurs wybierasz?</legend>
+          <legend><span class="calc-num">Krok 2 z 5</span> Jaki kurs wybierasz?</legend>
           <div class="calc-choices">
             <label class="calc-choice">
               <input type="radio" name="kurs" value="standardowy" checked>
@@ -350,7 +355,7 @@
         </fieldset>
 
         <fieldset class="calc-step">
-          <legend><span class="calc-num">Krok 3 z 4</span> Opłaty, które zapłacisz poza kursem</legend>
+          <legend><span class="calc-num">Krok 3 z 5</span> Opłaty, które zapłacisz poza kursem</legend>
           <p class="calc-help">Masz już badanie lekarskie albo numer PKK? Odznacz to, co masz, a odejmiemy to z wyliczenia.</p>
           <div class="calc-fees">
               <label class="calc-fee">
@@ -387,13 +392,13 @@
         </fieldset>
 
         <fieldset class="calc-step">
-          <legend><span class="calc-num">Krok 4 z 4 <span class="calc-optional">(opcjonalnie)</span></span> Dodatkowe jazdy doszkalające</legend>
+          <legend><span class="calc-num">Krok 4 z 5 <span class="calc-optional">(opcjonalnie)</span></span> Dodatkowe jazdy doszkalające</legend>
           <p class="calc-help">W kursie masz 30 godzin jazd. Chcesz od razu zaplanować więcej? Przy 4 godzinach liczymy cenę pakietu.</p>
           <div class="calc-hours">
             <div class="calc-stepper">
               <button type="button" data-step="-1" aria-label="Mniej godzin">−</button>
-              <label class="visually-hidden" for="k-jazdy">Liczba godzin jazd dodatkowych</label>
-              <input id="k-jazdy" name="jazdy" type="number" min="0" max="12" step="1" value="0" inputmode="numeric">
+              <label class="visually-hidden" for="f-jazdy">Liczba godzin jazd dodatkowych</label>
+              <input id="f-jazdy" name="jazdy" type="number" min="0" max="12" step="1" value="0" inputmode="numeric">
               <span aria-hidden="true">h</span>
               <button type="button" data-step="1" aria-label="Więcej godzin">+</button>
             </div>
@@ -402,6 +407,43 @@
           </div>
         </fieldset>
 
+        <fieldset class="calc-step calc-dane" id="dane">
+          <legend><span class="calc-num">Krok 5 z 5</span> Twoje dane do kontaktu</legend>
+          <p class="calc-help">Oddzwonimy w podanych godzinach, potwierdzimy wybrany kurs i ułożymy harmonogram jazd.</p>
+          <div class="calc-fields">
+            <div class="field">
+              <label for="f-name">Imię i nazwisko <span aria-hidden="true">*</span></label>
+              <input id="f-name" name="imie_i_nazwisko" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-phone">Telefon <span aria-hidden="true">*</span></label>
+              <input id="f-phone" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required>
+            </div>
+            <div class="field">
+              <label for="f-email">Adres e-mail <span aria-hidden="true">*</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="f-time">Preferowana godzina kontaktu <span aria-hidden="true">*</span></label>
+              <input id="f-time" name="godzina_kontaktu" type="text" placeholder="np. po 16:00" required>
+            </div>
+            <div class="field">
+              <label for="f-pkk">Numer PKK <span class="optional">(opcjonalnie)</span></label>
+              <input id="f-pkk" name="pkk" type="text" inputmode="numeric" autocomplete="off">
+            </div>
+          </div>
+          <div class="field field-hp" aria-hidden="true">
+            <label for="f-gotcha">Nie wypełniaj tego pola</label>
+            <input id="f-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="field field-check">
+            <input id="f-consent" name="zgoda" type="checkbox" value="tak" required>
+            <label for="f-consent">Wyrażam zgodę na przetwarzanie moich danych osobowych przez OSK Tailor w celu kontaktu w sprawie kursu. Szczegóły w <a href="polityka-prywatnosci/">polityce prywatności</a>. <span aria-hidden="true">*</span></label>
+          </div>
+          <p class="note">Pola oznaczone * są wymagane. Zgłoszenie wyślesz przyciskiem „Zapisz się na kurs” w podsumowaniu.</p>
+          <!-- Anti-bot check (Cloudflare Turnstile): loaded on first use of the form, usually invisible. -->
+          <div class="turnstile" data-turnstile="0x4AAAAAAGJB79_did11xQwB"></div>
+        </fieldset>
         </div>
 
         <div class="calc-summary">
@@ -423,7 +465,10 @@
             <li>Teoria online 24/7 przez 120 dni</li>
             <li>Możliwość zmiany instruktora</li>
           </ul>
-          <button class="btn calc-cta" type="submit">Zapisz się w tej konfiguracji <span aria-hidden="true">→</span></button>
+          <div class="calc-send">
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+            <button class="btn calc-cta" type="submit">Zapisz się na kurs <span aria-hidden="true">→</span></button>
+          </div>
         </div>
       </form>
       <p class="note calc-after">Prowadzimy też jazdy doszkalające, także dla kursantów z innych szkół. Szkolimy kursantów ze Śródmieścia, Oruni, Chełmu, <a href="nauka-jazdy-gdansk-wrzeszcz/">Wrzeszcza</a>, Moreny, Zaspy, Przymorza, Oliwy i innych dzielnic.</p>
@@ -570,7 +615,7 @@
   </main>
 
   <nav class="call-bar" aria-label="Szybki kontakt">
-    <a href="zapisy/">Zapisz się na kurs</a>
+    <a href="#kalkulator">Zapisz się na kurs</a>
     <a href="tel:+48725563155">Zadzwoń</a>
   </nav>
 

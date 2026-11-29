@@ -670,7 +670,7 @@ article .figure-pair figcaption { grid-column:1 / -1; margin-top:0; }
 /* Desktop: the summary follows the scroll. On short screens it scrolls inside itself, so the button stays reachable. */
 @media (min-width: 901px) {
   .calc-summary { position:sticky; top:6.5rem; max-height:calc(100vh - 7.5rem); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; }
-  .calc-summary .calc-cta { position:sticky; bottom:0; box-shadow:0 0 0 .75rem var(--asphalt), 0 -1.5rem 1.25rem var(--asphalt); }
+  .calc-send { position:sticky; bottom:0; background:var(--asphalt); box-shadow:0 0 0 .75rem var(--asphalt), 0 -1.5rem 1.25rem var(--asphalt); }
 }
 .calc-summary::before { content:""; position:absolute; left:0; right:0; top:0; height:6px; background:var(--dashes); }
 .calc-eyebrow { margin:0 0 .3rem; color:var(--yellow); font-size:.78rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
@@ -695,7 +695,9 @@ article .figure-pair figcaption { grid-column:1 / -1; margin-top:0; }
 .calc-cta span { transition:transform .2s ease; }
 .calc-cta:hover span, .calc-cta:focus-visible span { transform:translateX(4px); }
 .calc-cta:focus-visible { outline:3px solid var(--yellow); outline-offset:3px; }
-/* Zapisy: on phones the summary sits between the steps and the contact details */
+.calc-cta:disabled { opacity:.7; cursor:progress; }
+.calc-summary .form-status { margin:0 0 .75rem; min-height:0; color:var(--on-dark); font-size:.95rem; }
+.calc-summary .form-status:empty { display:none; }
 
 .calc-heading { font-family:var(--head); font-weight:400; font-size:clamp(1.45rem, 1.1rem + 1.2vw, 1.9rem); line-height:1.2; margin:clamp(3rem, 6vw, 4.5rem) 0 1.25rem; }
 .calc-after { margin:1.5rem 0 0; }
@@ -705,9 +707,6 @@ article .figure-pair figcaption { grid-column:1 / -1; margin-top:0; }
 @media (max-width: 900px) {
   .calc { grid-template-columns:minmax(0, 1fr); grid-template-areas:none; }
   .calc-steps, .calc-summary { grid-area:auto; }
-  .calc:has(.calc-dane) .calc-steps { display:contents; }
-  .calc:has(.calc-dane) .calc-summary { order:1; }
-  .calc:has(.calc-dane) .calc-dane { order:2; }
 }
 /* Short desktop screens: a more compact summary, so all of it fits while it follows the scroll */
 @media (min-width: 901px) and (max-height: 860px) {

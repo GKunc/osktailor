@@ -249,11 +249,9 @@
             <input id="f-consent" name="zgoda" type="checkbox" value="tak" required>
             <label for="f-consent">Wyrażam zgodę na przetwarzanie moich danych osobowych przez OSK Tailor w celu kontaktu w sprawie kursu. Szczegóły w <a href="../polityka-prywatnosci/">polityce prywatności</a>. <span aria-hidden="true">*</span></label>
           </div>
-          <p class="note">Pola oznaczone * są wymagane.</p>
+          <p class="note">Pola oznaczone * są wymagane. Zgłoszenie wyślesz przyciskiem „Zapisz się na kurs” w podsumowaniu.</p>
           <!-- Anti-bot check (Cloudflare Turnstile): loaded on first use of the form, usually invisible. -->
           <div class="turnstile" data-turnstile="0x4AAAAAAGJB79_did11xQwB"></div>
-          <button class="btn" type="submit">Wyślij zgłoszenie</button>
-          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
         </fieldset>
         </div>
 
@@ -276,7 +274,10 @@
             <li>Teoria online 24/7 przez 120 dni</li>
             <li>Możliwość zmiany instruktora</li>
           </ul>
-          <a class="btn calc-cta" href="#dane">Zostaw kontakt <span aria-hidden="true">↓</span></a>
+          <div class="calc-send">
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+            <button class="btn calc-cta" type="submit">Zapisz się na kurs <span aria-hidden="true">→</span></button>
+          </div>
         </div>
       </form>
     </section>
