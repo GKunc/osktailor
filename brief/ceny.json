@@ -1,8 +1,8 @@
 {
   "_opis": "Jedyne źródło cen OSK Tailor. Zmieniasz cenę tutaj, potem na stronach (skill zmiana-ceny). node tools/ceny.mjs sprawdza, czy strona się zgadza; uruchamia go też node tools/check.mjs, verify i CI.",
-  "obowiazuje_od": "2026-10-01",
+  "obowiazuje_od": "2026-12-01",
   "kurs": {
-    "manual_standard": { "nazwa": "Kurs standardowy kat. B, manual (Kia Rio 4)", "cena": 4200 },
+    "manual_standard": { "nazwa": "Kurs standardowy kat. B, manual (Kia Rio 4)", "cena": 4300 },
     "manual_ekspres": { "nazwa": "Kurs ekspresowy kat. B, manual", "cena": 5000 },
     "automat_standard": { "nazwa": "Kurs standardowy kat. B, automat (Skoda Kamiq)", "cena": 4600 }
   },
@@ -29,8 +29,8 @@
     "aktywna": true,
     "nazwa": "Ostatnie promocyjne 10 miejsc",
     "dotyczy": "manual_standard",
-    "rabat": 400,
-    "do": "2026-11-30",
+    "rabat": 200,
+    "do": "2026-12-31",
     "warunek": "egzamin teoretyczny w PORD zdany w ciągu 1 miesiąca od podpisania umowy"
   },
   "pomijaj": {
