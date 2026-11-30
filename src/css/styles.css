@@ -290,6 +290,20 @@ article figure img { display:block; border-radius:var(--radius); }
 .price-table tr.group-start > * { border-top:2px solid var(--text); }
 .price-table .num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:700; }
 .price-table tr.promo td { color:var(--promo); }
+.price-table .car { white-space:nowrap; }
+/* Phone: no sideways scroll. The car becomes a heading strip above its rows, so the variant and its price sit side by side. */
+@media (max-width: 600px) {
+  .price-table { min-width:0; display:block; }
+  .price-table caption { display:block; }
+  .price-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .price-table tbody { display:block; }
+  .price-table tr { display:grid; grid-template-columns:1fr auto; }
+  .price-table th, .price-table td { border-width:0 0 1px; }
+  .price-table th[scope="rowgroup"] { grid-column:1 / -1; width:auto; font-size:1.02rem; }
+  .price-table td.num { padding-left:.5rem; }
+  .price-table tr.group-start > * { border-top:0; }
+  .price-table tr.group-start { border-top:2px solid var(--text); }
+}
 
 /* Map */
 .map { margin:0 0 1.5rem; max-width:1100px; }
