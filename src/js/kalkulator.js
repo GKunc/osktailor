@@ -2,7 +2,8 @@
 // Prices are NOT typed here. Each one is read from the visible text of an element with data-cena="<key>"
 // on the page (keys as in brief/ceny.json), so node tools/ceny.mjs checks them like every other price.
 // Without JavaScript the form still works: radios and checkboxes are a normal form, and the summary
-// shows the default configuration (standard course on a manual car with every fee).
+// shows the default configuration (standard course on a manual car, no extras ticked).
+// With JavaScript a live promotion (data-promo-do not past) is ticked automatically when the course fits it.
 (() => {
   const nbsp = ' ';
   const zl = (n) => `${n.toLocaleString('pl-PL')}${nbsp}zł`;
@@ -18,6 +19,9 @@
     const promo = form.querySelector('[data-promo-do]');
     const promoLive = promo && today <= promo.dataset.promoDo;
     if (promo && !promoLive) { promo.hidden = true; el.promo.checked = false; }
+    // A live promotion is applied by itself whenever the course qualifies for it. It stays off
+    // only after the person unticks it (or arrives from a link that left it out).
+    let promoDeclined = false;
     const hours = el.jazdy;
     const konfiguracja = el.konfiguracja;
     const out = (name) => form.querySelector(`[data-out="${name}"]`);
@@ -30,7 +34,7 @@
       const pick = (name, value) => { const r = form.querySelector(`input[name="${name}"][value="${CSS.escape(value || '')}"]`); if (r) r.checked = true; };
       pick('skrzynia', params.get('skrzynia'));
       pick('kurs', params.get('kurs'));
-      if (el.promo) el.promo.checked = params.get('promo') === 'tak';
+      if (el.promo) promoDeclined = params.get('promo') !== 'tak';
       form.querySelectorAll('input[data-oplata]').forEach((c) => { c.checked = params.has(c.name); });
       if (hours) hours.value = Math.max(0, Math.min(12, parseInt(params.get('jazdy'), 10) || 0));
     }
@@ -58,6 +62,7 @@
 
       const promoFits = promoLive && car === 'manual' && type === 'standardowy';
       if (promo) {
+        el.promo.checked = promoFits && !promoDeclined;
         el.promo.disabled = !promoFits;
         promo.classList.toggle('is-off', !promoFits);
       }
@@ -108,9 +113,11 @@
       hours.value = Math.max(0, Math.min(12, (parseInt(hours.value, 10) || 0) + Number(b.dataset.step)));
       update();
     }));
+    // 'input' on the checkbox runs before the form's own listener, so update() sees the choice.
+    if (promo) el.promo.addEventListener('input', () => { promoDeclined = !el.promo.checked; });
     form.addEventListener('input', update);
     form.addEventListener('change', update);
-    form.addEventListener('reset', () => setTimeout(update)); // after a sent sign-up (main.js resets the form)
+    form.addEventListener('reset', () => { promoDeclined = false; setTimeout(update); }); // after a sent sign-up (main.js resets the form)
     form.classList.add('calc-live');
     update();
     // Arrived from Cennik / homepage with a configuration: go straight to the contact details.

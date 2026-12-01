@@ -165,35 +165,35 @@
 
         <fieldset class="calc-step">
           <legend><span class="calc-num">Krok 3 z 5</span> Opłaty, które zapłacisz poza kursem</legend>
-          <p class="calc-help">Masz już badanie lekarskie albo numer PKK? Odznacz to, co masz, a odejmiemy to z wyliczenia.</p>
+          <p class="calc-help">Zaznacz to, czego jeszcze nie masz (np. badanie lekarskie albo numer PKK), a doliczymy to do wyliczenia.</p>
           <div class="calc-fees">
               <label class="calc-fee">
-                <input type="checkbox" name="badanie_lekarskie" value="tak" data-oplata checked>
+                <input type="checkbox" name="badanie_lekarskie" value="tak" data-oplata>
                 <span class="calc-fee-text"><span class="calc-fee-name">Badanie lekarskie</span><span class="calc-fee-desc">Orzeczenie lekarskie potrzebne do profilu PKK</span></span>
                 <span class="calc-fee-price" data-cena="badanie_lekarskie">ok. 200&nbsp;zł</span>
               </label>
               <label class="calc-fee">
-                <input type="checkbox" name="zdjecie" value="tak" data-oplata checked>
+                <input type="checkbox" name="zdjecie" value="tak" data-oplata>
                 <span class="calc-fee-text"><span class="calc-fee-name">Zdjęcie do wniosku o PKK</span><span class="calc-fee-desc">Do wniosku o profil PKK</span></span>
                 <span class="calc-fee-price" data-cena="zdjecie">ok. 50&nbsp;zł</span>
               </label>
               <label class="calc-fee">
-                <input type="checkbox" name="egzamin_teoretyczny" value="tak" data-oplata checked>
+                <input type="checkbox" name="egzamin_teoretyczny" value="tak" data-oplata>
                 <span class="calc-fee-text"><span class="calc-fee-name">Egzamin teoretyczny w PORD Gdańsk</span><span class="calc-fee-desc">Opłata dla PORD, pierwsze podejście</span></span>
                 <span class="calc-fee-price" data-cena="egzamin_teoretyczny">59&nbsp;zł</span>
               </label>
               <label class="calc-fee">
-                <input type="checkbox" name="egzamin_praktyczny" value="tak" data-oplata checked>
+                <input type="checkbox" name="egzamin_praktyczny" value="tak" data-oplata>
                 <span class="calc-fee-text"><span class="calc-fee-name">Egzamin praktyczny w PORD Gdańsk</span><span class="calc-fee-desc">Opłata dla PORD, pierwsze podejście</span></span>
                 <span class="calc-fee-price" data-cena="egzamin_praktyczny">239&nbsp;zł</span>
               </label>
               <label class="calc-fee">
-                <input type="checkbox" name="wydanie_prawa_jazdy" value="tak" data-oplata checked>
+                <input type="checkbox" name="wydanie_prawa_jazdy" value="tak" data-oplata>
                 <span class="calc-fee-text"><span class="calc-fee-name">Wydanie prawa jazdy</span><span class="calc-fee-desc">Opłata w urzędzie po zdanym egzaminie</span></span>
                 <span class="calc-fee-price" data-cena="wydanie_prawa_jazdy">100&nbsp;zł</span>
               </label>
               <label class="calc-fee" data-show="automat" hidden>
-                <input type="checkbox" name="automat_egzamin_pierwszy" value="tak" data-oplata checked>
+                <input type="checkbox" name="automat_egzamin_pierwszy" value="tak" data-oplata>
                 <span class="calc-fee-text"><span class="calc-fee-name">Auto automat na egzamin w PORD</span><span class="calc-fee-desc">Podstawienie auta OSK Tailor na pierwszy egzamin</span></span>
                 <span class="calc-fee-price" data-cena="automat_egzamin_pierwszy">250&nbsp;zł</span>
               </label>
@@ -260,14 +260,9 @@
           <h2 class="calc-config" data-out="nazwa">Kurs standardowy kat. B, manual (Kia Rio 4)</h2>
           <dl class="calc-lines" data-out="linie">
             <div><dt>Kurs w OSK Tailor</dt><dd>4300&nbsp;zł</dd></div>
-            <div class="calc-sub-line"><dt>Badanie lekarskie</dt><dd>ok. 200&nbsp;zł</dd></div>
-            <div class="calc-sub-line"><dt>Zdjęcie</dt><dd>ok. 50&nbsp;zł</dd></div>
-            <div class="calc-sub-line"><dt>Egzamin teoretyczny w PORD</dt><dd>59&nbsp;zł</dd></div>
-            <div class="calc-sub-line"><dt>Egzamin praktyczny w PORD</dt><dd>239&nbsp;zł</dd></div>
-            <div class="calc-sub-line"><dt>Wydanie prawa jazdy</dt><dd>100&nbsp;zł</dd></div>
           </dl>
-          <p class="calc-total"><span>Razem za prawo jazdy</span> <output data-out="suma">ok. 4948&nbsp;zł</output></p>
-          <p class="calc-small calc-nojs">Suma dla kursu standardowego na manualu z wszystkimi opłatami.</p>
+          <p class="calc-total"><span>Razem za prawo jazdy</span> <output data-out="suma">4300&nbsp;zł</output></p>
+          <p class="calc-small calc-nojs">Suma dla kursu standardowego na manualu, bez opłat poza kursem.</p>
           <p class="calc-small">Zakłada zdanie obu egzaminów w PORD za pierwszym podejściem. Za kurs możesz zapłacić w dwóch ratach 0%, bez udziału banku.</p>
           <ul class="calc-perks">
             <li>Start jazd z Zieleniaka, 5 min od Dworca Głównego</li>
