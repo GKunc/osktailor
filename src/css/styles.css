@@ -450,6 +450,10 @@ article figure img { display:block; border-radius:var(--radius); }
   .quotes, .quotes-more { grid-template-columns:minmax(0,1fr); }
   .quote-main { grid-row:auto; }
   body:has(.call-bar) { padding-bottom:4.5rem; }
+  /* The cookie banner stands on the quick-contact bar, not over it, so "Zapisz się" and "Zadzwoń"
+     can be tapped before the visitor answers the banner. --call-bar-h is the bar's real height
+     (js/main.js measures it: labels wrap on narrow phones); 4.25rem is its height in one line. */
+  body:has(.call-bar) .consent { bottom:calc(var(--call-bar-h, 4.25rem) + 1rem); max-height:calc(100vh - var(--call-bar-h, 4.25rem) - 2rem); }
 }
 
 /* Blog hubs (przepisy, egzamin, aktualności): each wears its own blue information sign (§, L, i).
@@ -557,6 +561,7 @@ article figure img { display:block; border-radius:var(--radius); }
   .consent p { margin-bottom:.55rem; }
   .consent-actions { gap:.4rem; }
   .consent-actions .btn { flex:1 1 0; min-height:44px; padding:.4rem .5rem; font-size:.85rem; }
+  body:has(.call-bar) .consent { bottom:var(--call-bar-h, 4.25rem); max-height:70vh; padding-bottom:.7rem; }
 }
 @media print { .consent { display:none !important; } }
 

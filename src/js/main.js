@@ -111,7 +111,7 @@
       banner.setAttribute('aria-describedby', 'consent-text');
       banner.innerHTML = `
         <p class="consent-title" id="consent-title">Pliki cookies</p>
-        <p id="consent-text">Za Twoją zgodą używamy Google Analytics, żeby wiedzieć, jak korzystasz ze strony, i Google Ads, żeby mierzyć skuteczność naszych reklam. Zdanie zmienisz w każdej chwili w stopce strony (Ustawienia cookies). <a href="${new URL('polityka-prywatnosci/#cookies', siteRoot)}">Polityka prywatności</a></p>
+        <p id="consent-text">Za Twoją zgodą używamy Google Analytics (statystyki odwiedzin) i Google Ads (pomiar skuteczności reklam). Zdanie zmienisz w stopce. <a href="${new URL('polityka-prywatnosci/#cookies', siteRoot)}">Polityka prywatności</a></p>
         <fieldset class="consent-choices" hidden>
           <legend class="visually-hidden">Wybierz, na co się zgadzasz</legend>
           <label><input type="checkbox" checked disabled> Niezbędne: działanie strony, zapamiętanie tego wyboru</label>
@@ -119,7 +119,7 @@
           <label><input type="checkbox" name="marketing"> Marketing (Google Ads: pomiar skuteczności reklam)</label>
         </fieldset>
         <div class="consent-actions">
-          <button type="button" class="btn btn-small" data-consent="all">Akceptuję wszystkie</button>
+          <button type="button" class="btn btn-small" data-consent="all">Akceptuję</button>
           <button type="button" class="btn btn-small" data-consent="none">Odrzucam</button>
           <button type="button" class="btn btn-small btn-outline" data-consent="choose" aria-expanded="false">Wybieram</button>
           <button type="button" class="btn btn-small btn-outline" data-consent="save" hidden>Zapisz wybór</button>
@@ -167,6 +167,12 @@
     b.hidden = false;
     b.addEventListener('click', () => showBanner(true, b));
   });
+
+  // The banner stands on the homepage quick-contact bar (css: --call-bar-h), whose height grows when its labels wrap.
+  const callBar = document.querySelector('.call-bar');
+  if (callBar && 'ResizeObserver' in window) {
+    new ResizeObserver(() => document.body.style.setProperty('--call-bar-h', `${callBar.getBoundingClientRect().height}px`)).observe(callBar);
+  }
 
   if (consent) { startGoogleTag(); countContactPage(); } else { showBanner(false); }
 

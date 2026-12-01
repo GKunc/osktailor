@@ -97,7 +97,7 @@ Source: content migrated from the existing WordPress site https://osktailor.pl (
 - ANALYTICS: Google Analytics 4 (G-DRBTVPR0PM) through the Google tag GT-PZSPFKNH, loaded only after consent (cookie banner in src/js/main.js, Google consent mode v2 basic)
 - ANALYTICS_ID: GT-PZSPFKNH
 - ADS: Google Ads AW-17056167033; conversions copied from the old site's GTM-TSMJTHXB (phone click, e-mail click, Zapisy form, Kontakt form, Kontakt page visit), only with marketing consent. GTM itself is not used on the new site.
-- COOKIE_CONSENT: own banner (Akceptuję wszystkie / Odrzucam / Wybieram), choice in localStorage 'cookie-consent'; footer button 'Ustawienia cookies' reopens it
+- COOKIE_CONSENT: own banner (Akceptuję / Odrzucam / Wybieram; on the homepage phone view it stands above the quick-contact bar), choice in localStorage 'cookie-consent'; footer button 'Ustawienia cookies' reopens it
 - AI_CRAWLERS: allow-all
 
 ## Search engine verification (optional; the publish skill asks for these after launch)
