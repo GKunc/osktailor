@@ -27,7 +27,7 @@
   },
   "promocja": {
     "aktywna": true,
-    "nazwa": "Ostatnie promocyjne 10 miejsc",
+    "nazwa": "Ostatnie promocyjne 5 miejsc",
     "dotyczy": "manual_standard",
     "rabat": 200,
     "do": "2026-12-31",
