@@ -27,6 +27,48 @@
   <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
   <!-- analytics -->
   <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://osktailor.pl/cennik/#webpage",
+        "url": "https://osktailor.pl/cennik/",
+        "name": "Cennik kursu prawa jazdy kat. B Gdańsk",
+        "description": "Cennik OSK Tailor Gdańsk: kurs prawa jazdy kat. B, jazdy dodatkowe i opłaty niezależne od szkoły. Płatność w dwóch ratach 0%.",
+        "inLanguage": "pl",
+        "isPartOf": {
+          "@id": "https://osktailor.pl/#website"
+        },
+        "about": {
+          "@id": "https://osktailor.pl/cennik/#service"
+        },
+        "breadcrumb": {
+          "@id": "https://osktailor.pl/cennik/#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://osktailor.pl/cennik/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "OSK Tailor",
+            "item": "https://osktailor.pl/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Cennik",
+            "item": "https://osktailor.pl/cennik/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -34,7 +76,7 @@
   "name": "Kurs prawa jazdy kat. B w Gdańsku",
   "serviceType": "Kurs prawa jazdy kategorii B",
   "url": "https://osktailor.pl/cennik/",
-  "provider": { "@type": "Organization", "@id": "https://osktailor.pl/#organization", "name": "OSK Tailor", "url": "https://osktailor.pl/", "logo": { "@type": "ImageObject", "url": "https://osktailor.pl/icon-512.png", "width": 512, "height": 512 } },
+  "provider": { "@type": ["Organization", "DrivingSchool"], "@id": "https://osktailor.pl/#organization", "name": "OSK Tailor", "url": "https://osktailor.pl/", "logo": { "@type": "ImageObject", "url": "https://osktailor.pl/icon-512.png", "width": 512, "height": 512 } },
   "areaServed": { "@type": "City", "name": "Gdańsk" },
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
@@ -139,7 +181,8 @@
   <main id="main">
     <section class="section page-head">
       <h1>Cena kursu prawa jazdy kat. B w Gdańsku</h1>
-      <p class="lead">Planujesz kurs prawa jazdy kat. B w Gdańsku i chcesz wiedzieć, ile to kosztuje? Poniżej znajdziesz aktualne ceny kursów, jazd dodatkowych i pozostałych opłat. Stawiamy na jasne zasady i brak ukrytych opłat.</p>
+      <p class="lead">Kurs prawa jazdy kat.&nbsp;B w OSK Tailor kosztuje 4300&nbsp;zł na manualu (Kia Rio 4) i 4600&nbsp;zł na automacie (Skoda Kamiq), a kurs ekspresowy na manualu 5000&nbsp;zł. Płatność możesz rozłożyć na dwie raty 0%, bez ukrytych opłat.</p>
+      <p class="contact-actions"><a class="btn" href="#kalkulator">Zapisz się na kurs</a> <a class="btn btn-outline" href="tel:+48725563155">Zadzwoń:&nbsp;725&nbsp;563&nbsp;155</a></p>
     </section>
 
     <section class="section promo-section" aria-labelledby="promocja">
@@ -435,6 +478,11 @@
       <p class="contact-actions"><a class="btn" href="#kalkulator">Zapisz się na kurs</a> <a class="btn btn-outline" href="../kontakt-osk-tailor-nauka-jazdy-gdansk/">Kontakt</a></p>
     </section>
   </main>
+
+  <nav class="call-bar" aria-label="Szybki kontakt">
+    <a href="#kalkulator">Zapisz się na kurs</a>
+    <a href="tel:+48725563155">Zadzwoń</a>
+  </nav>
   <footer class="site-footer">
     <div class="footer-grid">
       <div>
