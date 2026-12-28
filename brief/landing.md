@@ -49,7 +49,7 @@ Source: content migrated from the existing WordPress site https://osktailor.pl (
 - Price / offer: standard course 4300 PLN (from 1.12.2026); 2 instalments 0%. All prices on the site are typed by hand in src/ (cennik table, homepage, structured data, llms.txt); since 23.11.2026 the pricing page no longer loads prices from the office n8n sheet, so a price change means editing the site. External costs: medical exam ~200 zł, photo ~50 zł, PORD theory exam 59 zł, PORD practical exam 239 zł, licence issue 100 zł.
 - Promotion (from the owner, 30.11.2026): "Ostatnie promocyjne 5 miejsc" (started as 10 places; on 08.12.2026 the owner said 5 remain) — standard course (manual) 4100 zł instead of 4300 zł (save 200 zł), for sign-ups until 31.12.2026 or until the places run out; then back to 4300 zł. Condition: the student passes the PORD theory exam within 1 month of signing the contract. Manual only, not automat. Promotions do not combine; only one at a time. Shown on cennik/#promocja; the yellow bar on every page links there.
 - Districts served: Śródmieście, Orunia, Chełm, Wrzeszcz, Morena, Zaspa, Przymorze, Oliwa and others on request.
-- Location / service area: Gdańsk. Office: ul. Wały Piastowskie 1, lok. 508D, 80-855 Gdańsk (Zieleniak). Office hours Mon–Fri 10:00–18:00, Sat–Sun closed. Visits by prior SMS/Messenger/phone.
+- Location / service area: Gdańsk. Office: ul. Wały Piastowskie 1, lok. 508D, 80-855 Gdańsk (Zieleniak). Office hours Mon–Fri 10:00–18:00, Sat–Sun closed. Visits by prior SMS/Messenger/phone. Driving lessons start at ul. Rajska 14 (small car park next to the Solidarność building), not at the office (confirmed by the owner, 28.12.2026).
 - Online theory platform: https://imageprawojazdy.pl/
 
 ## Proof (real only)
