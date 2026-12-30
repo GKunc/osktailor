@@ -18,7 +18,7 @@ Source: content migrated from the existing WordPress site https://osktailor.pl (
 - Phone: +48 725 563 155 (also WhatsApp)
 - Social profiles (become schema.org `sameAs`):
   - https://www.facebook.com/people/OSK-Tailor/61574449417575/
-  - https://www.instagram.com/osk_tailor/
+  - https://www.instagram.com/osk_tailor_naukajazdygdansk/
   - https://www.tiktok.com/@osk.tailor
   - https://www.youtube.com/@OSKTailor
   - https://www.trojmiasto.pl/OSK-Tailor-Nauka-Jazdy-Gdansk-o100676.html
