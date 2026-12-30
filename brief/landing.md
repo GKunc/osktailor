@@ -95,10 +95,10 @@ Source: content migrated from the existing WordPress site https://osktailor.pl (
 ## Forms, analytics, compliance
 - FORM_ENDPOINT: https://osktailor-pl-form.rozbieganekobiety.workers.dev (Cloudflare Worker in worker/, deploy: node tools/form-worker.mjs deploy)
 - FORM_PROVIDER: Resend (sender formularz@osktailor.pl; domain osktailor.pl must be verified in Resend) + Cloudflare Turnstile (site key 0x4AAAAAAGJB79_did11xQwB)
-- ANALYTICS: Google Analytics 4 (G-DRBTVPR0PM) through the Google tag GT-PZSPFKNH, loaded only after consent (cookie banner in src/js/main.js, Google consent mode v2 basic)
+- ANALYTICS: Google Analytics 4 (G-DRBTVPR0PM) through the Google tag GT-PZSPFKNH, loaded only after consent (cookie banner in src/js/main.js, Google consent mode v2 basic); each tool runs only with its own consent, the refused one is switched off completely
 - ANALYTICS_ID: GT-PZSPFKNH
-- ADS: Google Ads AW-17056167033; conversions copied from the old site's GTM-TSMJTHXB (phone click, e-mail click, Zapisy form, Kontakt form, Kontakt page visit), only with marketing consent. GTM itself is not used on the new site.
-- COOKIE_CONSENT: own banner (Akceptuję / Odrzucam / Wybieram; on the homepage phone view it stands above the quick-contact bar), choice in localStorage 'cookie-consent'; footer button 'Ustawienia cookies' reopens it
+- ADS: Google Ads AW-17056167033; conversions copied from the old site's GTM-TSMJTHXB (phone click, e-mail click, Zapisy form, Kontakt form, Kontakt page visit), only with marketing consent. Measurement only: no remarketing and no form data ("enhanced conversions") for Google, because neither the banner nor the privacy policy mentions them. GTM itself is not used on the new site; the AW-… snippet from the Google Ads "install manually" screen is this same tag, never paste it into the pages (it would run without consent and count twice).
+- COOKIE_CONSENT: own banner (Akceptuję / Odrzucam / Wybieram; on the homepage phone view it stands above the quick-contact bar), choice in localStorage 'cookie-consent' for 12 months; footer button 'Ustawienia cookies' reopens it
 - AI_CRAWLERS: allow-all
 
 ## Search engine verification (optional; the publish skill asks for these after launch)

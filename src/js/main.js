@@ -5,10 +5,16 @@
   // ── Cookie consent, Google Analytics and Google Ads conversions ──────────────────────────────
   // Nothing from Google loads until the visitor agrees in the banner (Google consent mode v2, basic).
   // "Statystyki" = Google Analytics 4 (G-DRBTVPR0PM), "Marketing" = Google Ads conversions.
-  // Both come through one Google tag, GT-PZSPFKNH (the same one the old WordPress site used).
+  // Both come through one Google tag, GT-PZSPFKNH (the same one the old WordPress site used). It feeds both
+  // tools whatever the visitor chose, so startGoogleTag() switches off the refused one: consent mode alone
+  // would still send it cookieless pings.
+  // The banner promises only the measurement of ads, so remarketing (ad_personalization) is always denied and
+  // the tag may not read e-mails and phone numbers from the forms (the "enhanced conversions" set in Google Ads).
+  // To start using either: describe it in the banner and the privacy policy first, then raise CONSENT_VERSION.
   // Conversions copy the old Google Tag Manager setup (GTM-TSMJTHXB): clicks on the phone number and
   // the e-mail address, sent sign-up and contact forms, and a visit to the contact page.
   const GOOGLE_TAG = 'GT-PZSPFKNH';
+  const ANALYTICS_ID = 'G-DRBTVPR0PM';
   const ADS_ID = 'AW-17056167033';
   const CONVERSIONS = {
     tel: 'IXwkCJ3Ey8gaEPnogcU_',
@@ -19,12 +25,17 @@
   };
   const CONSENT_KEY = 'cookie-consent';
   const CONSENT_VERSION = 1; // raise when the tools change, so everyone is asked again
+  const CONSENT_MAX_AGE = 365 * 24 * 60 * 60 * 1000; // after a year the banner asks again (stated in the privacy policy)
+  // Parts of the Google tag that never run / that carry Google Ads (developers.google.com/tag-platform/tag-manager/restrict).
+  const FORM_DATA_READERS = ['ogt_1p_data_v2', 'ccd_add_1p_data'];
+  const ADS_DESTINATION = 'dest_aw';
   const siteRoot = new URL('../', document.currentScript?.src || window.location.href); // main.js lives in js/
 
   const readConsent = () => {
     try {
       const c = JSON.parse(localStorage.getItem(CONSENT_KEY));
-      return c && c.v === CONSENT_VERSION ? { analytics: !!c.analytics, marketing: !!c.marketing } : null;
+      if (!c || c.v !== CONSENT_VERSION || !(Date.now() - Date.parse(c.at) < CONSENT_MAX_AGE)) return null;
+      return { analytics: !!c.analytics, marketing: !!c.marketing };
     } catch { return null; }
   };
   let consent = readConsent();
@@ -37,12 +48,14 @@
     analytics_storage: c.analytics ? 'granted' : 'denied',
     ad_storage: c.marketing ? 'granted' : 'denied',
     ad_user_data: c.marketing ? 'granted' : 'denied',
-    ad_personalization: c.marketing ? 'granted' : 'denied',
+    ad_personalization: 'denied',
   });
   const conversion = (key) => {
     if (tagStarted && consent?.marketing) gtag('event', 'conversion', { send_to: `${ADS_ID}/${CONVERSIONS[key]}` });
   };
-  const event = (name, params) => { if (tagStarted && consent?.analytics) gtag('event', name, params); };
+  const event = (name, params) => { if (tagStarted && consent?.analytics) gtag('event', name, { ...params, send_to: ANALYTICS_ID }); };
+  // Google's own opt-out switch for Analytics; works at any moment, also after the tag has started.
+  const switchAnalytics = (on) => { window[`ga-disable-${ANALYTICS_ID}`] = !on; };
   const countContactPage = () => {
     if (contactPageCounted || !consent?.marketing || !window.location.pathname.includes('/kontakt')) return;
     contactPageCounted = true;
@@ -52,6 +65,8 @@
   function startGoogleTag() {
     if (tagStarted || !consent || (!consent.analytics && !consent.marketing)) return;
     tagStarted = true;
+    switchAnalytics(consent.analytics);
+    window.dataLayer.push({ 'gtm.blocklist': consent.marketing ? FORM_DATA_READERS : [...FORM_DATA_READERS, ADS_DESTINATION] });
     gtag('consent', 'default', consentState(consent));
     gtag('set', 'ads_data_redaction', !consent.marketing);
     gtag('js', new Date());
@@ -80,6 +95,7 @@
     consent = next;
     try { localStorage.setItem(CONSENT_KEY, JSON.stringify({ v: CONSENT_VERSION, ...next, at: new Date().toISOString() })); } catch { /* private mode: asked again on the next page */ }
     if (tagStarted) {
+      switchAnalytics(next.analytics);
       gtag('consent', 'update', consentState(next));
       gtag('set', 'ads_data_redaction', !next.marketing);
     } else {
