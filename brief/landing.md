@@ -22,6 +22,7 @@ Source: content migrated from the existing WordPress site https://osktailor.pl (
   - https://www.tiktok.com/@osk.tailor
   - https://www.youtube.com/@OSKTailor
   - https://www.trojmiasto.pl/OSK-Tailor-Nauka-Jazdy-Gdansk-o100676.html
+- SOCIAL_POSTS: blog posts go to the Google Business Profile, Facebook and Instagram through Buffer (chosen on 30.12.2026); key in the GitHub secret BUFFER_API_KEY
 
 ## Hosting
 - REPO_NAME: osktailor

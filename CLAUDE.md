@@ -12,6 +12,7 @@ One repo per landing page. Start with the `new-landing` skill; hosting is handle
 - Relative links inside the site (it may live under `/<repo>/`), except `404.html`, which uses absolute `SITE_URL` links.
 - Service pages (`/prawo-jazdy-na-automat-gdansk/`, `/kurs-prawa-jazdy-kat-b-gdansk-centrum/`) are `Service` + `WebPage`, listed in the "Kursy" menu, not in the blog.
 - Every new page goes into `sitemap.xml` and `llms.txt`; every post (at `/<slug>/`, short and without typos; when a slug changes, leave a redirect stub at the old path, like `src/faq/index.html`) also into `blog/index.html` and `blog/feed.xml`.
+- Every new post also goes to the Google Business Profile, Facebook and Instagram: texts in `social/<slug>.md`, picture `social/<slug>.jpg` (skill `blog-post`). After a deploy `.github/workflows/social.yml` publishes them through Buffer, so a push to `main` is also a social media publication: the user approves the texts first.
 - The person using this is not technical: never ask them to open GitHub settings. Do hosting work with `gh`.
 
 ## Before calling anything done

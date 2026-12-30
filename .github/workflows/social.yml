@@ -1,0 +1,49 @@
+name: Social posts
+# After every successful deploy: publishes the social/<slug>.md posts of fresh articles on the Google
+# Business Profile, Facebook and Instagram through Buffer (tools/social.mjs). A network that already has
+# the post is skipped, so running this again is safe and only fills in what is missing.
+on:
+  workflow_run:
+    workflows: [Check and deploy]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      status_only:
+        description: Only show the profiles connected to Buffer, publish nothing
+        type: boolean
+        default: false
+      slug:
+        description: Publish this article (empty = articles from the last 14 days)
+        type: string
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  # One at a time, never cancelled halfway: two parallel runs could both miss the other's post.
+  group: social
+  cancel-in-progress: false
+
+jobs:
+  social:
+    if: >-
+      !github.event.repository.is_template && (
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Connected profiles
+        if: inputs.status_only
+        run: node tools/social.mjs status
+      - name: Publish
+        if: ${{ !inputs.status_only }}
+        run: node tools/social.mjs publish "$SLUG"
+        env:
+          SLUG: ${{ inputs.slug }}

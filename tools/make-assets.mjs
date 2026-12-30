@@ -3,11 +3,10 @@
 // from src/favicon.svg, the brand name, the <h1> and theme-color in src/index.html.
 // Needs a local Chrome/Chromium (set CHROME=/path/to/chrome to override).
 // Usage: node tools/make-assets.mjs [siteDir=src]
-import { existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ROOT, SRC, read } from './lib.mjs';
+import { ROOT, SRC, read, chromePath } from './lib.mjs';
 
 const dir = resolve(process.argv[2] || SRC);
 const html = read(join(dir, 'index.html'));
@@ -20,14 +19,7 @@ if (!brand || !headline || !color || /\{\{/.test(brand + headline)) {
   process.exit(1);
 }
 
-const candidates = [
-  process.env.CHROME,
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  '/Applications/Chromium.app/Contents/MacOS/Chromium',
-  '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
-].filter(Boolean);
-const chrome = candidates.find((c) => existsSync(c));
-if (!chrome) { console.error('Chrome not found; set CHROME=/path/to/chrome'); process.exit(1); }
+const chrome = chromePath();
 
 const page = pathToFileURL(join(ROOT, 'tools/assets.html')).href;
 const svg = pathToFileURL(join(dir, 'favicon.svg')).href;

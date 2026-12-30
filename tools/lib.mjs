@@ -20,6 +20,18 @@ export function walk(dir) {
 export const rel = (p, base = SRC) => relative(base, p).split(sep).join('/');
 export const read = (p) => readFileSync(p, 'utf8');
 
+/** Local Chrome/Chromium (set CHROME=/path/to/chrome to override). Stops the tool when there is none. */
+export function chromePath() {
+  const chrome = [
+    process.env.CHROME,
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Chromium.app/Contents/MacOS/Chromium',
+    '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
+  ].filter(Boolean).find((c) => existsSync(c));
+  if (!chrome) { console.error('Chrome not found; set CHROME=/path/to/chrome'); process.exit(1); }
+  return chrome;
+}
+
 /** All <loc> URLs in a sitemap. */
 export function sitemapUrls(dir = SRC) {
   const xml = read(join(dir, 'sitemap.xml'));

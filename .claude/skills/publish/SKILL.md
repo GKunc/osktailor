@@ -49,5 +49,14 @@ gh api -X POST repos/OWNER/NAME/pages -f build_type=workflow \
 - **Bing Webmaster Tools**: easiest is "Import from Google Search Console". Otherwise add `<meta name="msvalidate.01" content="...">` the same way.
 - Store both values in the brief so they survive edits.
 
-## 7. Report
+## 7. Social media (needs the user's accounts; once per site)
+Blog posts are also published on the Google Business Profile, Facebook and Instagram by `.github/workflows/social.yml` through Buffer (free plan: 3 profiles). The user signs in and pastes the key themselves; never ask for the key in chat.
+1. The user creates a free account at https://buffer.com and connects the Google Business Profile, the Facebook *page* and the Instagram account. Instagram must be a business or creator account, otherwise Buffer cannot post by itself.
+2. In Buffer, Settings → API (https://publish.buffer.com/settings/api), they create a key with every permission ticked.
+3. They run this and paste the key when asked: `gh secret set BUFFER_API_KEY --repo OWNER/NAME`
+4. Check without publishing: `gh workflow run social.yml -f status_only=true`, then read the log of that run. Every network should say `ready` with the right profile name.
+- Careful: once the key is there, the next deploy publishes the posts in `social/` for articles from the last 14 days.
+- "Lost its connection" later on: the user opens Buffer → Channels and refreshes that profile, then `gh workflow run social.yml -f slug=<slug>`.
+
+## 8. Report
 Tell the user: the live URL, what was checked, and anything waiting on them (DNS, verification). No GitHub jargon unless they ask.

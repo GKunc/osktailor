@@ -11,7 +11,7 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, dirname, basename, extname, resolve, relative, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { SRC, walk, read } from './lib.mjs';
+import { SRC, walk, read, chromePath } from './lib.mjs';
 
 const dryRun = process.argv.includes('--dry-run');
 const QUALITY = 0.72;
@@ -95,10 +95,7 @@ const todo = [...jobs].map(([master, widths]) => [master, widths.filter((w) => !
   .filter(([, widths]) => widths.length);
 console.log(`${edits.filter((e) => !e.sizesOnly).length} <img> tag(s) to convert, ${todo.length} image(s) to encode.`);
 if (todo.length && !dryRun) {
-  const chrome = [process.env.CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-    '/Applications/Chromium.app/Contents/MacOS/Chromium', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser']
-    .filter(Boolean).find((c) => existsSync(c));
-  if (!chrome) { console.error('Chrome not found; set CHROME=/path/to/chrome'); process.exit(1); }
+  const chrome = chromePath();
   const tmp = mkdtempSync(join(tmpdir(), 'make-images-'));
   try {
     for (let i = 0; i < todo.length; i += 4) {

@@ -1,6 +1,6 @@
 ---
 name: blog-post
-description: Create or update a static blog post for this landing (outline, draft, SEO and AI-search tags, index, feed, sitemap and llms.txt updates). Use when asked to write, add or refresh an article.
+description: Create or update a static blog post for this landing (outline, draft, SEO and AI-search tags, index, feed, sitemap and llms.txt updates) and its posts for the Google Business Profile, Facebook and Instagram. Use when asked to write, add or refresh an article, or to publish an article on social media.
 ---
 
 # blog-post
@@ -20,5 +20,19 @@ description: Create or update a static blog post for this landing (outline, draf
    - `src/sitemap.xml`: `<url><loc>SITE_URL/<slug>/</loc></url>` (lastmod is added at deploy from the post's `dateModified` - keep it current when you edit a post).
    - `src/llms.txt`: `- [Title](URL): one-line summary` under `## Blog`.
    - Add a link from 1-2 older related posts to the new one.
-6. Updating an existing post: change the content, set DATE_MODIFIED in the JSON-LD, the `article:modified_time` meta and the visible "Updated" date. Only for real changes.
-7. Run `node tools/check.mjs` and the `seo` checklist on the post.
+6. Social posts: every new post also goes to the Google Business Profile, Facebook and Instagram (`tools/check.mjs` fails without them).
+   - Write `social/<slug>.md` with the sections `## Google`, `## Facebook`, `## Instagram`; copy the shape of an existing file there. Each text is written for its network, not one text pasted three times:
+     - Google: 2-3 short paragraphs, the key fact in the first sentence, no emoji needed, no phone number (Google rejects it), max 1500 characters.
+     - Facebook: a hook, the 2-4 most useful facts, a reason to read on.
+     - Instagram: short lines, max 5 hashtags on the last line, max 2200 characters.
+   - Leave links out: the tool adds the article link (on Google as a "Dowiedz się więcej" button).
+   - Same rules as the article: brand voice from the brief, no invented facts, no promise of passing, prices exactly as in `brief/ceny.json`.
+   - `node tools/social.mjs image <slug>` makes the Instagram picture `social/<slug>.jpg` from the post's title and graphic. Look at it. Google and Facebook use the post's `og:image`.
+   - `node tools/social.mjs preview <slug>` prints exactly what will go out.
+7. Updating an existing post: change the content, set DATE_MODIFIED in the JSON-LD, the `article:modified_time` meta and the visible "Updated" date. Only for real changes. Published social posts are not updated or sent again.
+8. Run `node tools/check.mjs` and the `seo` checklist on the post.
+9. Show the user the article together with the three social texts and the Instagram picture, and get one OK for all of it: pushing to `main` publishes the social posts too, a few minutes after the page.
+10. After the push, wait for the deploy, then for the "Social posts" run that follows it (`gh run list --workflow social.yml --limit 1`), and read its log: `gh run view <id> --log | grep -E "Google|Facebook|Instagram|error|warning"`.
+   - Give the user the links to the posts, and say plainly which network is missing and why.
+   - Fixed something? `gh workflow run social.yml -f slug=<slug>` sends only what is still missing.
+   - "Buffer is not connected yet", or a profile lost its connection → `publish` skill, "Social media".
