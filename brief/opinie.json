@@ -1,0 +1,8 @@
+{
+  "_opis": "Jedyne źródło oceny i liczby opinii Google na stronie. Nie zmieniaj ręcznie: skill opinie-google odczytuje wizytówkę, a node tools/opinie.mjs --ustaw <liczba> <ocena> zapisuje wynik tutaj i na stronach. \"pomijaj\": strony, na których liczba opinii dotyczy kogoś innego.",
+  "wizytowka": "https://www.google.com/maps?cid=404249399490871960&hl=pl",
+  "liczba": 150,
+  "ocena": "4,9",
+  "sprawdzono": "2026-12-30",
+  "pomijaj": {}
+}

@@ -59,7 +59,7 @@ Source: content migrated from the existing WordPress site https://osktailor.pl (
   - "Pani Iza świetnie mnie przygotowała do egzaminu, jazdy z nią to był wartościowy czas w dobrej atmosferze, jeszcze raz dziękuję za przygotowanie!" (Eryk, Google)
   - "Bardzo przyjemna atmosfera oraz wysokie kompetencje instruktorów, to połączenie sprawia ze zdanie egzaminu za 1 razem po nauce w tej szkółce nie jest niczym ciężkim" (Szymon Uhlenberg, Google)
 - Numbers / results (with source):
-  - Google rating 4.9, 150 reviews (Google Maps profile, 28 December 2026)
+  - Google rating 4.9, 150 reviews (Google Maps profile, 30 December 2026)
   - PORD Gdańsk practical exam cat. B pass rate, OSK Tailor (MK Drift): 48.8% (H2 2025), 41.2% (H1 2026), 43.6% yearly, 140 exams, 01.07.2025–30.06.2026. Gdańsk schools average: 44.9% / 43.2% / 44.0% (16 138 exams). All PORD Gdańsk candidates: 32.35%. Source: PORD reports.
   - Award: Złota Firma (https://www.zlotafirma.pl/company/osk-tailor-5231820)
 - Client logos: none

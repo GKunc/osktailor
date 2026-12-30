@@ -6,6 +6,7 @@ import { join, resolve } from 'node:path';
 import { SRC, walk, rel, read, sitemapUrls, siteUrl, urlToFile, fileToUrl } from './lib.mjs';
 import { checkPrices } from './ceny.mjs';
 import { checkSocial } from './social.mjs';
+import { checkReviews } from './opinie.mjs';
 
 const dir = resolve(process.argv[2] || SRC);
 const errors = [];
@@ -142,6 +143,13 @@ if (existsSync(join(dir, 'sitemap.xml'))) {
   const p = checkPrices(dir);
   errors.push(...p.errors);
   warnings.push(...p.warnings);
+}
+
+// Google reviews: the same rating and number everywhere (see tools/opinie.mjs, skill opinie-google)
+{
+  const o = checkReviews(dir);
+  errors.push(...o.errors);
+  warnings.push(...o.warnings);
 }
 
 for (const w of warnings) console.log(`warn  ${w}`);

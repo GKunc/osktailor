@@ -23,7 +23,8 @@ Claude creates the page repo from this template, switches on hosting, fills the 
 | `tools/serve.mjs` | Local preview of `src/` with live reload (the `site` preview) |
 | `tools/verify.mjs` | Runs the CI checks locally (`--quick` offline, `--lighthouse` full) |
 | `tools/doctor.mjs` | Checks this computer is ready to develop; `--fix` sets up hooks and the preview |
-| `.githooks/` | pre-commit: release checks; pre-push: `verify.mjs --quick` |
+| `tools/opinie.mjs` | Google rating and number of reviews: writes them to every page (`--ustaw`) and checks they agree with `brief/opinie.json` |
+| `.githooks/` | pre-commit: release checks; pre-push: Google reviews checked today, `verify.mjs --quick` |
 | `tools/check.mjs` | Release checks (placeholders, filler copy, meta, JSON-LD, FAQ schema, sitemap, blog wiring) |
 | `tools/build.mjs` | Builds `_site/` for deploy and adds sitemap `<lastmod>` from each page's dateModified, else git history |
 | `tools/make-assets.mjs` | Generates `og.png` and app icons from the brand (needs local Chrome) |
@@ -32,7 +33,7 @@ Claude creates the page repo from this template, switches on hosting, fills the 
 | `.github/workflows/pages.yml` | On PRs: checks. On `main`: checks → HTML validation → link check → Lighthouse → deploy → smoke test → IndexNow |
 | `.github/dependabot.yml` | Keeps the workflow's actions up to date |
 | `lighthouserc.json` | Lighthouse budgets: performance ≥ 0.9; accessibility, best practices, SEO ≥ 0.95; CLS ≤ 0.1 |
-| `.claude/skills/` | dev-setup, new-landing, publish, domain-knowledge, seo, blog-post, audit, webmcp |
+| `.claude/skills/` | dev-setup, new-landing, publish, domain-knowledge, seo, blog-post, audit, webmcp, zmiana-ceny, opinie-google |
 | `.claude/launch.json` | Local preview server (`node tools/serve.mjs 4321`, live reload) |
 | `.mcp.json` | Chrome DevTools MCP for checking pages while developing |
 

@@ -3,6 +3,11 @@
 # Skip once with: git push --no-verify
 # The template repo itself is all {{placeholders}}; checks run in pages made from it.
 grep -q '{{BRAND}}' src/index.html 2>/dev/null && exit 0
+# The number of Google reviews is checked on every day the site changes (skill opinie-google).
+# When Google cannot be opened, skip only this with: OPINIE_POMIN=1 git push
+if [ -z "$OPINIE_POMIN" ] && [ -f tools/opinie.mjs ]; then
+  node tools/opinie.mjs --przed-push || exit 1
+fi
 node tools/verify.mjs --quick || {
   echo ""
   echo "Push stopped: the site would fail CI. Fix the errors above (or ask Claude to)."
