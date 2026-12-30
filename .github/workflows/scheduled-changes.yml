@@ -34,8 +34,8 @@ jobs:
         id: today
         run: node tools/schedule.mjs due
       - name: Deploy the site, then send the social posts
-        # Waits for both, so a failure here fails this run and GitHub e-mails the owner. Social posts also start
-        # after a deploy by themselves; a network that already has the post is skipped.
+        # social.yml starts by itself only after a deploy caused by a push, not after one started from here.
+        # Waits for both, so a failure in either fails this run and GitHub e-mails the owner.
         if: steps.today.outputs.due || inputs.force
         run: |
           for workflow in pages.yml social.yml; do
