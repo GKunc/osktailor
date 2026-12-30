@@ -3,11 +3,14 @@
 // Usage: node tools/serve.mjs [port=4321] [dir=src]   (or PORT=... env)
 // - Serves folders as /path/ -> /path/index.html, like GitHub Pages.
 // - Unknown paths get 404.html with status 404.
+// - Shows articles that still wait for their day, but no promotion after its last day, like the built site.
 // - Saves under src/ reload open pages automatically (script injected only here, never in the built site).
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, statSync, watch, readFileSync } from 'node:fs';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { SRC } from './lib.mjs';
+import { loadPrices } from './ceny.mjs';
+import { withoutPromo } from './promo.mjs';
 
 const port = Number(process.argv[2] || process.env.PORT || 4321);
 const root = resolve(process.argv[3] || SRC);
@@ -41,7 +44,8 @@ function send(res, status, file) {
   const type = TYPES[extname(file).toLowerCase()] || 'application/octet-stream';
   const headers = { 'Content-Type': type, 'Cache-Control': 'no-store' };
   if (type.startsWith('text/html')) {
-    const body = readFileSync(file, 'utf8');
+    const source = readFileSync(file, 'utf8');
+    const body = loadPrices().promoOn ? source : withoutPromo(source);
     const html = body.includes('</body>') ? body.replace(/<\/body>(?![\s\S]*<\/body>)/, RELOAD + '</body>') : body + RELOAD;
     res.writeHead(status, headers).end(html);
   } else {

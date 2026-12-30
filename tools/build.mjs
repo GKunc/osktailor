@@ -2,15 +2,26 @@
 // Copies src/ to _site/ for deployment: drops authoring-only files and adds
 // <lastmod> to the sitemap: the page's own dateModified (posts keep their WordPress
 // dates), else datePublished, else the last git commit that changed the page's <main>.
-// Usage: node tools/build.mjs [srcDir=src] [outDir=_site]
+// Articles dated in the future stay out of the site until their day (tools/schedule.mjs), and the promotion
+// goes away after its last day (tools/promo.mjs).
+// Usage: node tools/build.mjs [srcDir=src] [outDir=_site] [--with-waiting]
+//   --with-waiting  keep those articles, to test them before their day; never deploy this version
 import { cpSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
 import { ROOT, SRC, read, urlToFile } from './lib.mjs';
+import { loadPrices } from './ceny.mjs';
+import { hidePromo } from './promo.mjs';
+import { hideWaiting } from './schedule.mjs';
 
-const src = resolve(process.argv[2] || SRC);
-const out = resolve(process.argv[3] || join(ROOT, '_site'));
+const args = process.argv.slice(2);
+const withWaiting = args.includes('--with-waiting');
+const [srcArg, outArg] = args.filter((a) => !a.startsWith('--'));
+const src = resolve(srcArg || SRC);
+const out = resolve(outArg || join(ROOT, '_site'));
 const AUTHORING_ONLY = ['blog/_template.html'];
+/** The home page shows only the newest articles; src/index.html may hold more while some wait. */
+const HOME_ARTICLES = 3;
 
 rmSync(out, { recursive: true, force: true });
 cpSync(src, out, { recursive: true });
@@ -62,4 +73,17 @@ const xml = read(sitemapPath).replace(/<url>\s*<loc>([^<]+)<\/loc>(?:\s*<lastmod
   return `<url><loc>${loc.trim()}</loc><lastmod>${date}</lastmod></url>`;
 });
 writeFileSync(sitemapPath, xml);
+
+function trimHomeArticles() {
+  const home = join(out, 'index.html');
+  let shown = 0;
+  writeFileSync(home, read(home).replace(/[ \t]*<li class="post-card">[\s\S]*?<\/li>\n?/g, (card) => (++shown > HOME_ARTICLES ? '' : card)));
+}
+
+const hidden = withWaiting ? [] : hideWaiting(out);
+trimHomeArticles();
+const { promoOn } = loadPrices();
+if (!promoOn) hidePromo(out);
 console.log(`Built ${out}`);
+for (const { slug, date } of hidden) console.log(`Not public before ${date}: ${slug}`);
+if (!promoOn) console.log('No promotion today.');

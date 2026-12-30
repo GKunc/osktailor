@@ -8,24 +8,24 @@
 import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ROOT, SRC, walk, rel, read } from './lib.mjs';
+import { ROOT, SRC, walk, rel, read, today } from './lib.mjs';
+import { withoutPromo } from './promo.mjs';
 
 const BRIEF = join(ROOT, 'brief');
 const SCAN_EXT = /\.(html|txt|xml|js)$/;
 
 export function loadPrices() {
-  const c = JSON.parse(read(join(BRIEF, 'ceny.json')));
+  const file = join(BRIEF, 'ceny.json');
+  const c = existsSync(file) ? JSON.parse(read(file)) : {};
   const items = [];
   for (const group of ['kurs', 'jazdy_dodatkowe', 'pozostale', 'oplaty_zewnetrzne']) {
     for (const [key, v] of Object.entries(c[group] || {})) items.push({ key: `${group}.${key}`, name: v.nazwa, price: v.cena });
   }
   const byKey = Object.fromEntries(items.map((i) => [i.key.split('.')[1], i]));
   const p = c.promocja || {};
-  const today = new Date().toISOString().slice(0, 10);
-  const promoExpired = Boolean(p.aktywna && p.do && today > p.do);
-  const promoOn = Boolean(p.aktywna) && !promoExpired;
+  const promoOn = Boolean(p.aktywna) && today() <= p.do;
   const derived = [];
-  if (p.aktywna && byKey[p.dotyczy]) {
+  if (byKey[p.dotyczy]) {
     derived.push({ key: 'promocja.cena', name: `cena promocyjna (${byKey[p.dotyczy].name} − ${p.rabat} zł)`, price: byKey[p.dotyczy].price - p.rabat, promo: true });
     derived.push({ key: 'promocja.rabat', name: 'rabat w promocji', price: p.rabat, promo: true });
   }
@@ -33,7 +33,7 @@ export function loadPrices() {
   if (byKey.manual_standard) {
     derived.push({ key: 'suma.kurs_i_oplaty', name: 'kurs standardowy + opłaty zewnętrzne („Razem” na stronie głównej)', price: byKey.manual_standard.price + fees.reduce((a, b) => a + b, 0) });
   }
-  return { raw: c, items, derived, promo: p, promoOn, promoExpired, today, skip: new Set(Object.keys(c.pomijaj || {}).filter((k) => !k.startsWith('_'))) };
+  return { raw: c, items, derived, promo: p, promoOn, skip: new Set(Object.keys(c.pomijaj || {}).filter((k) => !k.startsWith('_'))) };
 }
 
 const AMOUNT = [
@@ -46,14 +46,14 @@ const AMOUNT = [
 ];
 
 /** Every price mention in the scanned files: { file, line, amount, context }. */
-export function findMentions(dir = SRC, { includeSkipped = false, skip = new Set() } = {}) {
+export function findMentions(dir = SRC, { includeSkipped = false, skip = new Set(), load = read } = {}) {
   const files = walk(dir).filter((p) => SCAN_EXT.test(p)).map((p) => ({ p, r: rel(p, dir) }));
   const brief = join(BRIEF, 'landing.md');
   if (existsSync(brief)) files.push({ p: brief, r: '../brief/landing.md' });
   const out = [];
   for (const { p, r } of files) {
     if (!includeSkipped && skip.has(r)) continue;
-    const text = read(p).replace(/<!--[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g, ' '));
+    const text = load(p).replace(/<!--[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g, ' '));
     const seen = new Set();
     for (const re of AMOUNT) {
       for (const m of text.matchAll(re)) {
@@ -70,6 +70,30 @@ export function findMentions(dir = SRC, { includeSkipped = false, skip = new Set
   return out.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line);
 }
 
+/** Pages that still give the end date of the promotion after it is gone; the date may belong to something else. */
+function promoDateLeftovers(dir, day) {
+  const [y, m, d] = day.split('-');
+  const human = new Date(day).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  return walk(dir).filter((p) => p.endsWith('.html')).flatMap((p) => {
+    const text = withoutPromo(read(p)).replace(/&nbsp;|\u00a0/g, ' ');
+    return [human, `${d}.${m}.${y}`].filter((date) => text.includes(date))
+      .map((date) => `${rel(p, dir)}: „${date}” zostanie na stronie po końcu promocji. Jeśli to o promocji, obejmij zdanie elementem z klasą "promo-only"`);
+  });
+}
+
+/** What would still talk about the promotion after its last day. */
+function promoLeftovers(dir, P) {
+  const advice = 'Obejmij to elementem z klasą "promo-only" (tools/promo.mjs).';
+  const regular = new Set([...P.items, ...P.derived].filter((i) => !i.promo).map((i) => i.price));
+  const promo = new Set(P.derived.filter((i) => i.promo && !regular.has(i.price)).map((i) => i.price));
+  const prices = findMentions(dir, { skip: P.skip, load: (p) => withoutPromo(read(p)) })
+    .filter((m) => promo.has(m.amount) && !m.file.startsWith('../brief/'))
+    .map((m) => `${m.file}: po końcu promocji zostanie na stronie ${m.amount} zł („…${m.context}…”). ${advice}`);
+  const links = walk(dir).filter((p) => p.endsWith('.html') && /#promocja"/.test(withoutPromo(read(p))))
+    .map((p) => `${rel(p, dir)}: po końcu promocji zostanie na stronie link do niej (#promocja). ${advice}`);
+  return [...prices, ...links];
+}
+
 /** Errors and warnings for check.mjs. dir is src/ or _site/. */
 export function checkPrices(dir = SRC) {
   const errors = [];
@@ -78,7 +102,6 @@ export function checkPrices(dir = SRC) {
   const P = loadPrices();
   const allowed = new Map();
   for (const i of [...P.items, ...P.derived]) {
-    if (i.promo && !P.promoOn) continue;
     allowed.set(i.price, [...(allowed.get(i.price) || []), i.name]);
   }
   const mentions = findMentions(dir, { skip: P.skip });
@@ -96,20 +119,14 @@ export function checkPrices(dir = SRC) {
     for (const i of P.items) if (!cennik.includes(i.price)) errors.push(`cennik/index.html: brak ceny ${i.price} zł (${i.name})`);
   }
 
-  // 3. Promotion: dates in the structured data, expiry
-  const until = [];
-  for (const p of walk(dir).filter((f) => f.endsWith('.html'))) {
-    const r = rel(p, dir);
-    if (P.skip.has(r)) continue;
-    for (const m of read(p).matchAll(/"priceValidUntil"\s*:\s*"([^"]+)"/g)) until.push({ r, d: m[1] });
+  // 3. Promotion: one end date everywhere, and nothing left of it once tools/promo.mjs takes it off the page
+  for (const p of walk(dir).filter((f) => f.endsWith('.html') && !P.skip.has(rel(f, dir)))) {
+    for (const [, name, day] of read(p).matchAll(/(priceValidUntil"\s*:\s*|data-promo-do=)"([^"]+)"/g)) {
+      if (day !== P.promo.do) errors.push(`${rel(p, dir)}: ${name.match(/[\w-]+/)[0]} ${day} ≠ data końca promocji ${P.promo.do} w brief/ceny.json`);
+    }
   }
-  if (P.promoExpired) {
-    errors.push(`brief/ceny.json: promocja „${P.promo.nazwa}” skończyła się ${P.promo.do}. Zdejmij ją ze strony (pasek, strona główna, cennik, dane dla Google) i ustaw "aktywna": false, albo przedłuż datę "do" (skill zmiana-ceny).`);
-  }
-  for (const { r, d } of until) {
-    if (!P.promoOn) errors.push(`${r}: dane dla Google mają ofertę z priceValidUntil ${d}, a promocja nie jest aktywna`);
-    else if (d !== P.promo.do) errors.push(`${r}: priceValidUntil ${d} ≠ data końca promocji ${P.promo.do} w brief/ceny.json`);
-  }
+  errors.push(...promoLeftovers(dir, P));
+  if (P.promoOn) warnings.push(...promoDateLeftovers(dir, P.promo.do));
 
   // 4. "Obowiązuje od" under the price table
   const caption = existsSync(join(dir, 'cennik/index.html')) && read(join(dir, 'cennik/index.html')).match(/Obowiązuje od dnia (\d{2})\.(\d{2})\.(\d{4})/);

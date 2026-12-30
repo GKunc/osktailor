@@ -10,7 +10,7 @@ Claude creates the page repo from this template, switches on hosting, fills the 
 
 ## Day to day
 - new computer / "the preview doesn't work" → `dev-setup` skill (installs tools, git hooks, live-reload preview)
-- "write a blog post about …" → `blog-post` skill
+- "write a blog post about …" → `blog-post` skill (it asks on which day to publish)
 - "check SEO" / "why don't we show up in ChatGPT?" → `seo` skill
 - "is the site OK?" (monthly) → `audit` skill
 - "put it on example.com" → `publish` skill
@@ -30,6 +30,8 @@ Claude creates the page repo from this template, switches on hosting, fills the 
 | `tools/make-assets.mjs` | Generates `og.png` and app icons from the brand (needs local Chrome) |
 | `tools/indexnow.mjs` | Notifies Bing/IndexNow of changed URLs after each deploy |
 | `tools/social.mjs` | Posts for blog articles on Google, Facebook and Instagram, sent through Buffer after each deploy (texts in `social/`, API client in `tools/buffer.mjs`) |
+| `tools/schedule.mjs` | What changes on its own day: posts with a future date stay out of the built site (`tools/hide-article.mjs`), the promotion goes away after its last day (`tools/promo.mjs`) |
+| `.github/workflows/scheduled-changes.yml` | Every morning: deploys the site and sends the social posts when a post or the end of the promotion is due |
 | `.github/workflows/pages.yml` | On PRs: checks. On `main`: checks → HTML validation → link check → Lighthouse → deploy → smoke test → IndexNow |
 | `.github/dependabot.yml` | Keeps the workflow's actions up to date |
 | `lighthouserc.json` | Lighthouse budgets: performance ≥ 0.9; accessibility, best practices, SEO ≥ 0.95; CLS ≤ 0.1 |

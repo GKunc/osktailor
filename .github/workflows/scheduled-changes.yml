@@ -1,0 +1,46 @@
+name: Scheduled changes
+# Every morning: publishes the articles whose day has come and takes the promotion off after its last day.
+# The build already knows what belongs on the site today (tools/schedule.mjs), so it only takes a new deploy.
+on:
+  schedule:
+    # Twice, because GitHub may drop a run when it is busy. The second one finds nothing left to do.
+    - cron: '23 7,9 * * *'
+      timezone: Europe/Warsaw
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Deploy even when nothing is due (to test this workflow)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: write # start the other workflows
+  checks: read # gh run watch
+concurrency:
+  group: scheduled-changes
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ !github.event.repository.is_template }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: What is due today
+        id: today
+        run: node tools/schedule.mjs due
+      - name: Deploy the site, then send the social posts
+        # Waits for both, so a failure here fails this run and GitHub e-mails the owner. Social posts also start
+        # after a deploy by themselves; a network that already has the post is skipped.
+        if: steps.today.outputs.due || inputs.force
+        run: |
+          for workflow in pages.yml social.yml; do
+            id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/dispatches" -f ref=main -F return_run_details=true --jq .workflow_run_id)
+            gh run watch "$id" --exit-status --interval 30
+          done
+        env:
+          GH_TOKEN: ${{ github.token }}

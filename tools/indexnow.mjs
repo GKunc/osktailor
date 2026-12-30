@@ -6,6 +6,7 @@
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { ROOT, SRC, read, sitemapUrls, siteUrl, urlToFile, rel, liveCommit } from './lib.mjs';
+import { justPublished, waitingArticles } from './schedule.mjs';
 
 const key = read(join(SRC, 'indexnow.txt')).trim();
 if (!/^[A-Za-z0-9-]{8,128}$/.test(key)) {
@@ -14,7 +15,9 @@ if (!/^[A-Za-z0-9-]{8,128}$/.test(key)) {
 }
 
 const base = siteUrl();
-const urls = sitemapUrls();
+const waiting = waitingArticles().map((a) => a.url);
+const urls = sitemapUrls().filter((u) => !waiting.includes(u));
+const fresh = justPublished().map((a) => a.url);
 const before = process.argv[2] || await liveCommit();
 let changed = urls;
 if (before && !/^0+$/.test(before)) {
@@ -23,7 +26,7 @@ if (before && !/^0+$/.test(before)) {
       .split('\n').filter(Boolean).map((f) => f.replace(/^src\//, ''));
     changed = urls.filter((u) => {
       const f = urlToFile(u);
-      return f && diff.includes(rel(f));
+      return fresh.includes(u) || (f && diff.includes(rel(f)));
     });
   } catch {
     changed = urls; // base commit not available (e.g. force push): submit everything

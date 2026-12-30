@@ -35,8 +35,12 @@ lists every file:line with that amount, including pages that must **not** change
 4. Amounts derived from others are checked by the tool: promo price = course − discount, "Razem" = course + fees.
 
 ## 4. Promotions
-- **Start**: fill `promocja` in `brief/ceny.json` (`aktywna: true`, `dotyczy`, `rabat`, `do`, `warunek`, `nazwa`). On the site: the card on `/cennik/#promocja` (text with the condition and the end date written out), the homepage callout under the price, the yellow `promo-bar` at the top of every page (`grep -rl 'class="promo-bar"' src`), and an extra Offer with `price`, `priceValidUntil` (= `do`), `description` (condition) in the JSON-LD of `/` and `/cennik/`.
-- **End** (the check fails the day after `do`, so CI will not deploy until this is done): remove the card, callout, the `promo-bar` block on every page and the promo Offers; set `"aktywna": false`. Or extend `do` if the owner extends it. Tell the user a day or two before the end date if you are working on the site then.
+- **Start**: fill `promocja` in `brief/ceny.json` (`aktywna: true`, `dotyczy`, `rabat`, `do`, `warunek`, `nazwa`). On the site: the card on `/cennik/#promocja` (text with the condition and the end date written out), the homepage callout under the price, the yellow `promo-bar` at the top of every page (`grep -rl 'class="promo-bar"' src`), and an extra Offer with `price`, `priceValidUntil` (= `do`), `description` (condition) in the JSON-LD of `/` and `/cennik/`, and the promotion choice in the calculator on `/`, `/cennik/` and `/zapisy/` (`calc-promo`, `data-promo-do` = `do`).
+  - Everything about the promotion must be in one of the marked parts (`promo-bar`, `promo-section`, `promo-callout`, `calc-promo`) or an Offer with `priceValidUntil`. A sentence about it inside other text goes into `<span class="promo-only">…</span>`, so that the text still reads well without it. `tools/ceny.mjs` fails when a promotion price or a link to `#promocja` stands outside them.
+  - The parts of an earlier promotion may still be in `src/`, hidden: fill them in instead of adding new ones.
+- **End**: happens by itself. The day after `do` the site is built without the parts above (`tools/promo.mjs`), and `.github/workflows/scheduled-changes.yml` publishes it that morning, about 7:30 Polish time; the calculator stops counting the promotion at midnight. Nothing has to be removed from `src/`.
+- **End earlier** (the places ran out): `"aktywna": false`, then publish. **Extend**: the new date in `do`, `priceValidUntil`, `data-promo-do` and the texts (`tools/ceny.mjs` lists what disagrees), then publish.
+- See the site without the promotion before that day: `SITE_TODAY=<day after do> node tools/build.mjs`; run `node tools/build.mjs` afterwards. `node tools/schedule.mjs list` shows the last day.
 
 ## 5. Check
 ```bash

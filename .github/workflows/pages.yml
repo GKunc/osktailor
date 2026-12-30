@@ -30,8 +30,9 @@ jobs:
       - name: Release checks (placeholders, filler copy, meta, JSON-LD, sitemap, assets)
         run: node tools/check.mjs
 
-      - name: Build _site (drop authoring files, add sitemap lastmod)
-        run: node tools/build.mjs
+      # Articles that wait for their day are tested now, because nobody watches the deploy that publishes them.
+      - name: Build _site with the waiting articles (drop authoring files, add sitemap lastmod)
+        run: node tools/build.mjs --with-waiting
 
       - name: HTML validation
         run: npx --yes html-validate@11.21.1 "_site/**/*.html"
@@ -56,6 +57,9 @@ jobs:
           path: .lighthouseci
           if-no-files-found: ignore
           include-hidden-files: true
+
+      - name: Build _site as it goes public today
+        run: node tools/build.mjs
 
       - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v6

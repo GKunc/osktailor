@@ -7,7 +7,7 @@ description: Periodic health check of a live landing (deploy status, Lighthouse,
 
 Report a short prioritized list (what is wrong, impact, fix), then fix what you can and ask about the rest.
 
-1. **Deploys**: `gh run list --limit 10`. Any failed run on `main` means the live site is older than the repo; open it with `gh run view --log-failed`.
+1. **Deploys**: `gh run list --limit 10`. Any failed run on `main` means the live site is older than the repo; open it with `gh run view --log-failed`. `gh workflow list` must show "Scheduled changes" as active, and `node tools/schedule.mjs due` must say "Nothing is due."
 2. **Dependency updates**: merge open Dependabot PRs for GitHub Actions once their checks pass (`gh pr list --author app/dependabot`).
 3. **Release checks**: `node tools/check.mjs`; fix errors, consider warnings.
 4. **Live site**: `curl -sI` SITE_URL, `/sitemap.xml`, `/robots.txt`, `/llms.txt`. Run Lighthouse against the live URL with Chrome DevTools MCP (mobile); flag anything under 90, plus LCP > 2.5 s, CLS > 0.1 and INP problems.

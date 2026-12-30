@@ -14,6 +14,7 @@ import { execFileSync } from 'node:child_process';
 import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, SRC, read, siteUrl, urlToFile, chromePath } from './lib.mjs';
+import { isWaiting } from './schedule.mjs';
 import { hasKey, listChannels, listPosts, uploadImage, shareNow, waitUntilSent } from './buffer.mjs';
 
 const SOCIAL = join(ROOT, 'social');
@@ -140,8 +141,8 @@ export function checkSocial(articleSlugs, dir = SRC) {
 // --- publishing ---
 
 function isFresh(slug) {
-  const published = Date.parse(loadArticle(slug)?.published);
-  return Date.now() - published < FRESH_DAYS * DAY_MS;
+  const published = loadArticle(slug)?.published;
+  return !isWaiting(published) && Date.now() - Date.parse(published) < FRESH_DAYS * DAY_MS;
 }
 
 /** The connected profile for a network; null when there is none. Throws when it cannot be used. */

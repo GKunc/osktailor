@@ -9,7 +9,7 @@
 import { existsSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ROOT, SRC, walk, rel, read, liveCommit, changedFiles } from './lib.mjs';
+import { ROOT, SRC, walk, rel, read, plural, liveCommit, changedFiles } from './lib.mjs';
 
 const SOURCE = join(ROOT, 'brief/opinie.json');
 const BRIEF = join(ROOT, 'brief/landing.md');
@@ -21,12 +21,7 @@ const today = () => new Date().toLocaleDateString('sv-SE'); // YYYY-MM-DD, local
 const loadReviews = () => JSON.parse(read(SOURCE));
 
 /** 1 opinia, 152 opinie, 150 opinii, 112 opinii */
-function noun(n) {
-  if (n === 1) return 'opinia';
-  const few = n % 10 >= 2 && n % 10 <= 4;
-  const teen = n % 100 >= 12 && n % 100 <= 14;
-  return few && !teen ? 'opinie' : 'opinii';
-}
+const noun = (n) => plural(n, 'opinia', 'opinie', 'opinii');
 /** "ze 150 opinii" (ze stu…), but "z 210 opinii" (z dwustu…) */
 const preposition = (n) => (n >= 100 && n < 200 ? 'ze' : 'z');
 

@@ -7,6 +7,7 @@ import { SRC, walk, rel, read, sitemapUrls, siteUrl, urlToFile, fileToUrl } from
 import { checkPrices } from './ceny.mjs';
 import { checkSocial } from './social.mjs';
 import { checkReviews } from './opinie.mjs';
+import { checkSchedule } from './schedule.mjs';
 
 const dir = resolve(process.argv[2] || SRC);
 const errors = [];
@@ -151,6 +152,9 @@ if (existsSync(join(dir, 'sitemap.xml'))) {
   errors.push(...o.errors);
   warnings.push(...o.warnings);
 }
+
+// Articles that wait for their day (see tools/schedule.mjs)
+errors.push(...checkSchedule(dir));
 
 for (const w of warnings) console.log(`warn  ${w}`);
 for (const e of errors) console.log(`ERROR ${e}`);

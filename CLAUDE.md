@@ -14,6 +14,8 @@ One repo per landing page. Start with the `new-landing` skill; hosting is handle
 - Service pages (`/prawo-jazdy-na-automat-gdansk/`, `/kurs-prawa-jazdy-kat-b-gdansk-centrum/`) are `Service` + `WebPage`, listed in the "Kursy" menu, not in the blog.
 - Every new page goes into `sitemap.xml` and `llms.txt`; every post (at `/<slug>/`, short and without typos; when a slug changes, leave a redirect stub at the old path, like `src/faq/index.html`) also into `blog/index.html` and `blog/feed.xml`.
 - Every new post also goes to the Google Business Profile, Facebook and Instagram: texts in `social/<slug>.md`, picture `social/<slug>.jpg` (skill `blog-post`). After a deploy `.github/workflows/social.yml` publishes them through Buffer, so a push to `main` is also a social media publication: the user approves the texts first.
+- For every new post always ask the user when it should be published (skill `blog-post`). A post with a future `datePublished` waits in `src/` but stays out of the built site; `.github/workflows/scheduled-changes.yml` publishes it that morning (`node tools/schedule.mjs list` shows what is planned).
+- The promotion goes off the site by itself the day after `promocja.do` in `brief/ceny.json`, by the same workflow. Anything said about it must stand in a marked part (`tools/promo.mjs`, skill `zmiana-ceny`).
 - The person using this is not technical: never ask them to open GitHub settings. Do hosting work with `gh`.
 
 ## Before calling anything done

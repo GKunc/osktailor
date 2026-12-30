@@ -20,6 +20,24 @@ export function walk(dir) {
 export const rel = (p, base = SRC) => relative(base, p).split(sep).join('/');
 export const read = (p) => readFileSync(p, 'utf8');
 
+export const isoDay = (date) => date.toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' }); // YYYY-MM-DD
+/** Today in Poland. SITE_TODAY=2027-01-05 makes the tools treat the site as if it were that day. */
+export const today = () => process.env.SITE_TODAY || isoDay(new Date());
+
+/** Rewrites the JSON-LD blocks that `matches` with a JSON.parse reviver; the rest of the page stays as it is. */
+export function mapJsonLd(html, matches, reviver) {
+  return html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (whole, open, json, close) => (
+    matches(json) ? `${open}\n${JSON.stringify(JSON.parse(json, reviver), null, 2)}\n${close}` : whole));
+}
+
+/** Polish noun after a number: 1 wpis, 2 wpisy, 5 wpisów, 12 wpisów, 22 wpisy */
+export function plural(n, one, few, many) {
+  if (n === 1) return one;
+  const endsInFew = n % 10 >= 2 && n % 10 <= 4;
+  const teen = n % 100 >= 12 && n % 100 <= 14;
+  return endsInFew && !teen ? few : many;
+}
+
 /** Local Chrome/Chromium (set CHROME=/path/to/chrome to override). Stops the tool when there is none. */
 export function chromePath() {
   const chrome = [

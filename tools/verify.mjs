@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Runs the same checks as CI, locally, so problems show up before a push.
 // Usage: node tools/verify.mjs [--quick] [--lighthouse [--all]]
-//   default      release checks -> build _site -> HTML validation -> internal links
-//   --quick      release checks -> build -> internal links (offline, a few seconds; used by the pre-push hook)
+//   default      release checks -> build _site -> HTML validation -> internal links -> build the public _site
+//   --quick      the same without HTML validation (offline, a few seconds; used by the pre-push hook)
 //   --lighthouse also runs Lighthouse with the CI budgets on the pages changed since the live version
 //                (needs Chrome, ~30 s per page); add --all to test every page (~15 min)
 import { spawnSync } from 'node:child_process';
@@ -66,9 +66,11 @@ function checkLinks() {
 }
 
 step('Release checks (tools/check.mjs)', () => run(process.execPath, ['tools/check.mjs']));
-step('Build _site (tools/build.mjs)', () => run(process.execPath, ['tools/build.mjs']));
+// Articles that wait for their day are tested now, because nobody watches the deploy that publishes them.
+step('Build _site with the waiting articles', () => run(process.execPath, ['tools/build.mjs', '--with-waiting']));
 if (!quick) step('HTML validation', () => run('npx', ['--yes', HTML_VALIDATE, '_site/**/*.html']));
 step('Internal links', checkLinks);
 if (lighthouse) step('Lighthouse (CI budgets)', () => run(process.execPath, ['tools/lighthouse.mjs', ...(args.has('--all') ? ['--all'] : [])]));
+step('Build _site as it goes public today', () => run(process.execPath, ['tools/build.mjs']));
 if (!quick && !lighthouse) console.log('\n(Lighthouse skipped; add --lighthouse to run it like CI does.)');
 finish();
