@@ -27,10 +27,10 @@
   },
   "promocja": {
     "aktywna": true,
-    "nazwa": "Ostatnie promocyjne 2 miejsca",
+    "nazwa": "Ostatnie promocyjne 10 miejsc",
     "dotyczy": "manual_standard",
     "rabat": 200,
-    "do": "2026-12-31",
+    "do": "2027-01-31",
     "warunek": "egzamin teoretyczny w PORD zdany w ciągu 1 miesiąca od podpisania umowy"
   },
   "pomijaj": {
